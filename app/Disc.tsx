@@ -1,3 +1,4 @@
+import { Roulette } from "./Roulette";
 import { Coin } from "./Coin";
 import { theme, SectorArt, Trim } from "./WheelArt";
 import { palette, type Entry } from "./model";
@@ -40,11 +41,9 @@ function lines(label: string) {
 }
 function Label({ label, n, kind }: { label: string; n: number; kind: string }) {
   const style = theme(kind);
-  const roulette = kind === "roulette-wheel",
-    radial = !!style || n >= 10 || label.length > 9;
+  const radial = !!style || n >= 10 || label.length > 9;
   const rows = kind === "workout-wheel" ? label.split(" ") : lines(label);
-  const radius =
-    style?.radius ?? (roulette ? 171 : radial ? 121 : n === 2 ? 95 : 125);
+  const radius = style?.radius ?? (radial ? 121 : n === 2 ? 95 : 125);
   const font = style
     ? "font" in style && typeof style.font === "number"
       ? style.font
@@ -53,20 +52,18 @@ function Label({ label, n, kind }: { label: string; n: number; kind: string }) {
           (kind === "movie-wheel" ? 118 : kind === "food-wheel" ? 82 : 92) /
             (Math.max(...rows.map((l) => l.length)) * 0.72),
         )
-    : roulette
-      ? 14
-      : Math.min(
-          n === 2 ? 29 : n <= 8 ? 24 : 17,
-          Math.floor((n >= 16 ? 22 : n >= 10 ? 37 : 54) / rows.length),
-          (radial ? 126 : Math.min(174, 620 / n)) /
-            (Math.max(...rows.map((l) => l.length)) * 0.74),
-        );
+    : Math.min(
+        n === 2 ? 29 : n <= 8 ? 24 : 17,
+        Math.floor((n >= 16 ? 22 : n >= 10 ? 37 : 54) / rows.length),
+        (radial ? 126 : Math.min(174, 620 / n)) /
+          (Math.max(...rows.map((l) => l.length)) * 0.74),
+      );
   return (
     <text
       textAnchor="middle"
       fontSize={font}
       fontWeight="bold"
-      transform={`translate(0 -${radius}) rotate(${radial && !roulette ? 90 : 0})`}
+      transform={`translate(0 -${radius}) rotate(${radial ? 90 : 0})`}
     >
       {rows.map((l, i) => (
         <tspan
@@ -82,8 +79,6 @@ function Label({ label, n, kind }: { label: string; n: number; kind: string }) {
 }
 function paint(kind: string, i: number, color: number) {
   switch (kind) {
-    case "roulette-wheel":
-      return !i ? "green" : i % 2 ? "#dc1717" : "black";
     case "dice-roller":
       return i % 2 ? "black" : "white";
     case "magic-8-ball":
@@ -93,13 +88,13 @@ function paint(kind: string, i: number, color: number) {
   }
 }
 export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
+  if (kind === "roulette-wheel") return <Roulette items={items} />;
   if (kind === "coin-flip") return <Coin items={items} />;
   const style = theme(kind);
-  const rim = style?.edge ?? (kind === "roulette-wheel" ? "#eab308" : "white");
+  const rim = style?.edge ?? "white";
   const n = items.length,
     step = 360 / n,
     magic = kind === "magic-8-ball",
-    roulette = kind === "roulette-wheel",
     dice = kind === "dice-roller";
   const x = 196 * Math.sin((step * Math.PI) / 180),
     y = -196 * Math.cos((step * Math.PI) / 180);
@@ -123,8 +118,7 @@ export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
             <g
               transform={`rotate(${step / 2})`}
               fill={
-                style?.ink ??
-                (magic || roulette || fill === "black" ? "white" : "#08090b")
+                style?.ink ?? (magic || fill === "black" ? "white" : "#08090b")
               }
             >
               {style && (

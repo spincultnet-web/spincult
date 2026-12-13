@@ -13,3 +13,4 @@
 - Illustrated all twelve Food choices and added a plate with cutlery. Food icons and colors stay with their choices through removal and reset.
 - Added white ticks and crosses with a gold question mark to Yes / No. Added angels, devils, a star border and comedy and tragedy masks to Truth or Dare. Both keep eight alternating sectors.
 - Redesigned Coin Flip as a two-tone gold Spincult coin with a Liberty profile, eagle, reeded rim, stars, S monogram and 2026 date.
+- Refined Roulette with gold dividers, shaded number pockets and a mahogany center. Preserved European single-zero order and pointer geometry.
