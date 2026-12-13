@@ -12,6 +12,13 @@ const chore = {
   line: "#ffffff",
   radius: 110,
 };
+const workout = {
+  colors: ["#c2f751", "#f2ffd2", "#ff974f", "#ffe1ac"],
+  ink: "#19281d",
+  edge: "#efffc8",
+  line: "#ffffff",
+  radius: 97,
+};
 const zodiac = {
   colors: ["#241850", "#483285", "#19245a", "#373171"],
   ink: "#fff4dc",
@@ -21,6 +28,8 @@ const zodiac = {
 };
 export function theme(kind: string) {
   switch (kind) {
+    case "workout-wheel":
+      return workout;
     case "movie-wheel":
       return movie;
     case "chore-wheel":
@@ -65,8 +74,60 @@ const signs: Record<string, string> = {
   AQUARIUS: "M2 10l5-4 2 4 5-4 2 4 6-4M2 18l5-4 2 4 5-4 2 4 6-4",
   PISCES: "M4 2q11 10 0 20M20 2q-11 10 0 20M2 12h20",
 };
+const movements: Record<string, { head?: [number, number]; path: string }> = {
+  SQUATS: { head: [13, 3], path: "M12 7L6 14H16L14 22H18M12 7H22" },
+  WALK: {
+    head: [14, 3],
+    path: "M13 7L10 14L5 22M10 14L16 17L18 22M5 13L8 8L13 7L16 12H20",
+  },
+  "ARM CIRCLES": {
+    head: [12, 4],
+    path: "M12 8V15L8 22M12 15L16 22M3 9H21M5 5A4 4 0 1 0 5 13M19 5A4 4 0 1 1 19 13",
+  },
+  "WALL PUSHUPS": {
+    head: [15, 4],
+    path: "M21 2V22M4 22L13 8L17 11L21 7M4 22H8",
+  },
+  MARCH: {
+    head: [12, 3],
+    path: "M12 7V14L10 22H13M12 14L19 13V19M4 6L6 11L12 7L16 10L20 6",
+  },
+  REST: { path: "M12 2A10 10 0 1 1 12 22A10 10 0 1 1 12 2M9 8V16M15 8V16" },
+  "SIDE STEPS": {
+    head: [12, 3],
+    path: "M12 7V14L3 21M12 14L18 21M5 12L8 7H16L19 12M2 3H7M4 1L2 3L4 5M17 3H22M20 1L22 3L20 5",
+  },
+  "HEEL RAISES": {
+    path: "M12 2L10 14L18 19H22V22H15L5 16L7 2M2 11V4M0 6L2 4L4 6",
+  },
+};
+function Movement({ label }: { label: string }) {
+  const { head, path } = movements[label];
+  return (
+    <g
+      transform="translate(-19 -183) scale(1.58)"
+      stroke={workout.ink}
+      fill="none"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {head && (
+        <circle
+          cx={head[0]}
+          cy={head[1]}
+          r="2.35"
+          stroke="none"
+          fill={workout.ink}
+        />
+      )}
+      <path d={path} />
+    </g>
+  );
+}
 export function SectorArt({ kind, label }: { kind: string; label: string }) {
   if (kind === "movie-wheel") return null;
+  if (kind === "workout-wheel") return <Movement label={label} />;
   const sky = kind === "zodiac-wheel";
   return (
     <g
@@ -114,6 +175,20 @@ export function Trim({ kind }: { kind: string }) {
           />
         ))}
         <circle r="5" fill="#221721" />
+      </>
+    );
+  if (kind === "workout-wheel")
+    return (
+      <>
+        <circle r="37" fill={workout.ink} stroke="white" strokeWidth="3" />
+        <g
+          stroke={workout.colors[0]}
+          strokeWidth="5"
+          strokeLinecap="round"
+          transform="rotate(-30)"
+        >
+          <path d="M-25 0H25M-15 -13V13M15 -13V13M-21 -8V8M21 -8V8" />
+        </g>
       </>
     );
   if (kind === "chore-wheel")

@@ -9,3 +9,4 @@
 - Added English guides, metadata, information pages, sitemap, robots, optional measurement and inactive placement styles.
 - Added unit and Chromium regression coverage.
 - Gave Movie a cinema reel and marquee, Chore a mint checklist with task pictograms, and Zodiac a night sky with individual sign symbols. Kept Food and spin mechanics unchanged.
+- Added movement pictograms and a dumbbell hub to Workout. Aligned every label with its sector as on Chore and split longer names over two lines.
