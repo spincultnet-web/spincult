@@ -121,3 +121,46 @@ test("switching tools mid-spin never transfers motion", async ({ page }) => {
   await expect(page.locator(".primary")).toBeDisabled();
   await expect(page.locator(".eight")).toHaveCSS("transform", "none");
 });
+test("Food keeps each illustration and color through removal and reset", async ({
+  page,
+}) => {
+  await page.goto("/app/food-wheel");
+  const sectors = page.locator(".disc svg > g:has(text)");
+  const artwork = () =>
+    sectors.evaluateAll((groups) =>
+      Object.fromEntries(
+        groups.map((g) => [
+          g.querySelector("text")!.textContent,
+          [
+            g.querySelector("path")!.getAttribute("fill"),
+            JSON.stringify(
+              Array.from(g.querySelectorAll(":scope > g > g *"), (node) => [
+                node.tagName,
+                node
+                  .getAttributeNames()
+                  .sort()
+                  .map((key) => [key, node.getAttribute(key)]),
+              ]),
+            ),
+          ],
+        ]),
+      ),
+    );
+  const original = await artwork();
+  expect(Object.keys(original)).toHaveLength(12);
+  expect(new Set(Object.values(original).map((pair) => pair[1])).size).toBe(12);
+  await page.getByLabel("Allow removal").check();
+  const remove = page.getByRole("button", { name: "REMOVE", exact: true });
+  for (let n = 11; n >= 2; n--) {
+    await page.locator(".primary").click();
+    await remove.click();
+    await expect(sectors).toHaveCount(n);
+    for (const [name, art] of Object.entries(await artwork()))
+      expect(art).toEqual(original[name]);
+  }
+  await page.locator(".primary").click();
+  await expect(page.locator(".primary")).toBeEnabled();
+  await expect(remove).toHaveCount(0);
+  await page.getByRole("button", { name: "RESET", exact: true }).click();
+  expect(await artwork()).toEqual(original);
+});

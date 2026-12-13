@@ -1,3 +1,4 @@
+import { Dish, food, TableSetting } from "./FoodArt";
 const movie = {
   colors: ["#b61e37", "#241a27"],
   ink: "#fff4d6",
@@ -28,6 +29,8 @@ const zodiac = {
 };
 export function theme(kind: string) {
   switch (kind) {
+    case "food-wheel":
+      return food;
     case "workout-wheel":
       return workout;
     case "movie-wheel":
@@ -126,6 +129,7 @@ function Movement({ label }: { label: string }) {
   );
 }
 export function SectorArt({ kind, label }: { kind: string; label: string }) {
+  if (kind === "food-wheel") return <Dish label={label} />;
   if (kind === "movie-wheel") return null;
   if (kind === "workout-wheel") return <Movement label={label} />;
   const sky = kind === "zodiac-wheel";
@@ -150,6 +154,7 @@ export function SectorArt({ kind, label }: { kind: string; label: string }) {
   );
 }
 export function Trim({ kind }: { kind: string }) {
+  if (kind === "food-wheel") return <TableSetting />;
   if (kind === "movie-wheel")
     return (
       <>

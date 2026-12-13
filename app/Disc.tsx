@@ -39,15 +39,19 @@ function lines(label: string) {
 }
 function Label({ label, n, kind }: { label: string; n: number; kind: string }) {
   const roulette = kind === "roulette-wheel",
-    radial = kind === "workout-wheel" || n >= 10 || label.length > 9;
+    radial =
+      kind === "food-wheel" ||
+      kind === "workout-wheel" ||
+      n >= 10 ||
+      label.length > 9;
   const rows = kind === "workout-wheel" ? label.split(" ") : lines(label);
   const style = theme(kind);
   const radius =
     style?.radius ?? (roulette ? 171 : radial ? 121 : n === 2 ? 95 : 125);
   const font = style
     ? Math.min(
-        kind === "workout-wheel" ? 18 : 16,
-        (kind === "movie-wheel" ? 118 : 92) /
+        kind === "workout-wheel" || kind === "food-wheel" ? 18 : 16,
+        (kind === "movie-wheel" ? 118 : kind === "food-wheel" ? 82 : 92) /
           (Math.max(...rows.map((l) => l.length)) * 0.72),
       )
     : roulette
@@ -113,7 +117,9 @@ export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
       <circle r="199" fill={rim} />
       {items.map(({ label, color }, i) => {
         const fill = style
-          ? style.colors[i % style.colors.length]
+          ? style.colors[
+              (kind === "food-wheel" ? color : i) % style.colors.length
+            ]
           : paint(kind, i, color);
         return (
           <g key={i} transform={`rotate(${i * step})`}>
