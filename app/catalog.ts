@@ -94,7 +94,7 @@ export const tools: Tool[] = [
     ),
     description:
       "Explore the European single-zero wheel with 37 numbered sections.",
-    how: "Spin and follow the top arc until one number settles under the pointer.",
+    how: "Why no ball? A fixed pointer takes its place so you always know where to look. When the wheel stops, read the number directly under the pointer.",
     use: "Try predicting a color or exploring probability with friends. No bets or prizes.",
     question: "Why is there no double zero?",
     answer:
