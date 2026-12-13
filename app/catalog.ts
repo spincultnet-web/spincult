@@ -160,7 +160,7 @@ export const tools: Tool[] = [
     slug: "workout-wheel",
     name: "WORKOUT WHEEL",
     icon: "💪",
-    category: "Fitness",
+    category: decisions,
     items: list(
       "SQUATS|WALK|ARM CIRCLES|WALL PUSHUPS|MARCH|REST|SIDE STEPS|HEEL RAISES",
     ),
