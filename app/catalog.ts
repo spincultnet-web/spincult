@@ -94,7 +94,7 @@ export const tools: Tool[] = [
     ),
     description:
       "Explore the European single-zero wheel with 37 numbered sections.",
-    how: "Why no ball? A fixed pointer takes its place so you always know where to look. When the wheel stops, read the number directly under the pointer.",
+    how: "Why no ball? At Spincult, everything is a wheel. We even turned a pair of dice into two spinning wheels! Roulette works the same way as all our spinners. The wheel spins and the arrow stays put. When the wheel stops, the arrow points to the winning number.",
     use: "Try predicting a color or exploring probability with friends. No bets or prizes.",
     question: "Why is there no double zero?",
     answer:

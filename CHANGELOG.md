@@ -1,6 +1,6 @@
 # Changes
 ## Unreleased
-- Explained why the roulette wheel uses a fixed pointer in place of a ball.
+- Explained how roulette and Dice Roll share the same spinning wheel design and why roulette uses a fixed pointer in place of a ball.
 - Isolated development from the June 21 main branch. Recorded scope and release boundaries.
 
 ## 2026-12-13 · 1.0 preview
