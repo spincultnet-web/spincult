@@ -4,7 +4,7 @@ Next.js App Router, React, TypeScript and Tailwind CSS. Work on development. See
 
 ## Local development
 
-Use Node 24 and npm. Run `npm ci`, then `npm run dev`. Open / for the landing page or /app for the menu. The catalog in app/catalog.ts controls categories, wheel labels, descriptions, help and URLs. Keep slugs stable. Search appears at 15 tools.
+Use Node 24 and npm. Run `npm ci`, then `npm run dev`. Open / for the wheel menu. The former /app address redirects to / and individual wheel URLs stay under /app/. The catalog in app/catalog.ts controls categories, wheel labels, descriptions, help and URLs. Keep slugs stable. Search appears at 15 tools.
 
 ## Verification
 

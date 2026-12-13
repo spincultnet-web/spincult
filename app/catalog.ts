@@ -186,11 +186,3 @@ export const tools: Tool[] = [
       "The title, options, colors and order at the time you share. Anyone with the link can see them. Later edits stay on your device.",
   },
 ];
-export const featured = [
-  "yes-no-wheel",
-  "roulette-wheel",
-  "coin-flip",
-  "food-wheel",
-  "dice-roller",
-  "magic-8-ball",
-].map((slug) => tools.find((t) => t.slug === slug)!);

@@ -6,7 +6,10 @@ for (const width of [360, 1280]) {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto("/");
-    await page.getByText("START NOW").first().click();
+    await expect(page).toHaveURL("/");
+    await expect(page.locator(".welcome h1")).toHaveText("SPINCULT");
+    await expect(page.getByText("START NOW")).toHaveCount(0);
+    await expect(page.locator("nav .row")).toHaveCount(12);
     await expect(page.locator("nav")).toBeVisible();
     await expect(page.locator(".viewport")).toHaveCount(0);
     await page.locator(".row button").first().click();
@@ -67,6 +70,7 @@ test("custom saves, removal, reset, sharing and editing", async ({
   await expect(page.getByRole("status")).toContainText("Link copied");
   const url = await page.evaluate(() => navigator.clipboard.readText());
   await page.goto("/app");
+  await expect(page).toHaveURL("/");
   await page.goto(url);
   await expect(page.locator(".wheelTitle")).toHaveText("Test");
   expect(await page.locator("svg").innerHTML()).toEqual(items);

@@ -21,3 +21,4 @@
 - Moved Workout Wheel directly after Chore Wheel in Decision Making and removed the empty Fitness group. Its URL is unchanged.
 - Renamed Workout Wheel to Activity Wheel with seven activity pictograms and a rest day. Redirected the old route and retained existing favorites.
 - Replaced the Contact placeholder with a clickable email address and retained the optional CONTACT_EMAIL override.
+- Removed the separate landing page. The home page opens the wheel chooser directly. The old /app address redirects to / and is omitted from the sitemap.

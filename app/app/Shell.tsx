@@ -9,7 +9,7 @@ export const Sound = createContext(false);
 const categories = Array.from(new Set(tools.map((t) => t.category)));
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  const [open, toggle] = useState(path === "/app");
+  const [open, toggle] = useState(path === "/");
   const [sound, mute] = useState(false);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [query, search] = useState("");

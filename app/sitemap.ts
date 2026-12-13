@@ -2,7 +2,6 @@ import { tools } from "./catalog";
 export default function sitemap() {
   return [
     "",
-    "/app",
     "/about",
     "/contact",
     "/terms",

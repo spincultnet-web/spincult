@@ -1,6 +1,6 @@
 # Spincult 1.0
 
-English, free, unlimited, no sign-in. Preserve the black background, yellow highlights, navy sidebar, dark controls, bright wheels and tagline “Everything is a wheel.” Keep six featured tools and “…and more” on the landing page. START NOW opens /app with a yellow spoke logo, tagline and invitation to choose. Never preselect a wheel. Open the mobile menu initially and close on selection. A direct tool link opens that tool.
+English, free, unlimited, no sign-in. Preserve the black background, yellow highlights, navy sidebar, dark controls, bright wheels and tagline “Everything is a wheel.” Open the wheel menu directly at / with a yellow spoke logo, tagline and invitation to choose. Redirect /app to / and keep individual /app/<slug> links. Never preselect a wheel. Open the mobile menu initially and close on selection. A direct tool link opens that tool.
 
 ## Navigation and content
 Generate collapsible nonempty groups from the catalogue. Highlight selection, scroll the menu independently, show local Favorites only when populated and search at 15 tools. Keep copy separate for later translation.
