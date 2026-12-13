@@ -12,7 +12,7 @@ Run `npm test`, `npm run lint` and `npm run build`. Install the test browser onc
 
 ## Optional configuration
 
-Leave all keys unset for a tracker-free preview. CONTACT_EMAIL supplies the public inbox. GOOGLE_SITE_VERIFICATION supplies the Search Console verification tag. NEXT_PUBLIC_VERCEL_ANALYTICS=1 and NEXT_PUBLIC_GA_ID opt into their respective integrations at build time. Measurement also requires a visitor opt-in in the footer. Vercel measures page views. GA4 receives page views and wheel_spin, wheel_created and wheel_shared events with catalog slugs. Disable automatic enhanced measurement including history, form and click tracking in GA before use. Verify consent refusal, withdrawal and sanitized URLs with a synthetic shared wheel before enabling on production. Never put secrets in public variables.
+Leave all keys unset for a tracker-free preview. CONTACT_EMAIL optionally overrides the default contact address at build time. GOOGLE_SITE_VERIFICATION supplies the Search Console verification tag. NEXT_PUBLIC_VERCEL_ANALYTICS=1 and NEXT_PUBLIC_GA_ID opt into their respective integrations at build time. Measurement also requires a visitor opt-in in the footer. Vercel measures page views. GA4 receives page views and wheel_spin, wheel_created and wheel_shared events with catalog slugs. Disable automatic enhanced measurement including history, form and click tracking in GA before use. Verify consent refusal, withdrawal and sanitized URLs with a synthetic shared wheel before enabling on production. Never put secrets in public variables.
 
 Saved wheels, stars and preferences live in browser storage under spincult keys. Shared snapshots are URL fragments, not encrypted. Never send them to analytics or error logs.
 

@@ -20,3 +20,4 @@
 - Reduced Dice Roll pip diameters by about 8% without moving their centers.
 - Moved Workout Wheel directly after Chore Wheel in Decision Making and removed the empty Fitness group. Its URL is unchanged.
 - Renamed Workout Wheel to Activity Wheel with seven activity pictograms and a rest day. Redirected the old route and retained existing favorites.
+- Replaced the Contact placeholder with a clickable email address and retained the optional CONTACT_EMAIL override.

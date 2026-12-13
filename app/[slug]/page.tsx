@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-const email = process.env.CONTACT_EMAIL;
+const email = process.env.CONTACT_EMAIL?.trim() || "spincultnet@gmail.com";
 const pages = [
   {
     slug: "about",
@@ -31,11 +31,7 @@ const pages = [
     content: (
       <>
         <h2>Get in touch</h2>
-        {email ? (
-          <a href={"mailto:" + email}>{email}</a>
-        ) : (
-          <p>Our contact address is being set up.</p>
-        )}
+        <a href={"mailto:" + email}>{email}</a>
         <h2>Reporting a problem</h2>
         <p>
           Include the wheel name, your browser and what happened. Leave out
