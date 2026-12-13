@@ -13,6 +13,6 @@
 12. Release only after explicit approval.
 
 ## 2026-12-13 development status
-Steps 1–10 implemented. Local build, lint, three unit tests and five Chromium tests passed. Desktop and mobile viewport checks include all twelve routes. Audio scheduling was verified programmatically. Preview only for step 11.
+Steps 1–10 implemented. Local build, lint, three unit tests and eight Chromium tests passed. Desktop and mobile viewport checks include all twelve routes. Audio scheduling was verified programmatically. Preview only for step 11.
 
 Before launch, confirm the public contact inbox, review information pages, check sound and native sharing on physical devices, and verify any configured analytics and Search Console. No live trackers or ads enabled by this change. Step 12 remains pending explicit approval.

@@ -199,3 +199,44 @@ test("Magic 8 ends with a chime only when sound is enabled", async ({
     "659,659,988,988,1319,1319,",
   );
 });
+
+test("Roll Both places each die face under its own arrow", async ({ page }) => {
+  await page.goto("/app/dice-roller");
+  const roll = page.getByRole("button", { name: "ROLL BOTH" });
+  const order = [
+    [2, 1, 4, 3, 5, 6],
+    [4, 1, 5, 3, 6, 2],
+  ];
+  for (let i = 0; i < 6; i++) {
+    const indices = [i, 5 - i];
+    await page.evaluate(
+      (indices) => {
+        const random = Math.random;
+        Math.random = () => {
+          const index = indices.shift()!;
+          if (!indices.length) Math.random = random;
+          return (index + 0.5) / 6;
+        };
+      },
+      [...indices],
+    );
+    await roll.click();
+    await expect(roll).toBeEnabled();
+    const faces = await page.locator(".twins svg").evaluateAll((discs) =>
+      discs.map((svg) => {
+        const groups = Array.from(
+          svg.querySelectorAll<SVGGElement>(":scope > g > g"),
+        );
+        const top = groups.sort(
+          (a, b) => a.getScreenCTM()!.f - b.getScreenCTM()!.f,
+        )[0];
+        const rect = svg.getBoundingClientRect();
+        return [
+          top.childElementCount,
+          Math.abs(top.getScreenCTM()!.e - rect.left - rect.width / 2) < 1,
+        ];
+      }),
+    );
+    expect(faces).toEqual(indices.map((index, j) => [order[j][index], true]));
+  }
+});

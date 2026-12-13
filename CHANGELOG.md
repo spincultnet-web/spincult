@@ -16,3 +16,4 @@
 - Refined Roulette with gold dividers, shaded number pockets and a mahogany center. Preserved European single-zero order and pointer geometry.
 - Added a stationary polished Magic 8 ball, a fading spin glow, silver rings, moon phases and star patterns. Reduced motion suppresses the aura.
 - Intensified the Magic 8 aura and added a short three-note chime with a soft echo on stop. Muting, navigation and new spins fade out the previous chime.
+- Refined both Dice Roll wheels with black and white shading, recessed pips, silver rims and spoke hubs. Added coverage for all six faces on each wheel with Roll Both.

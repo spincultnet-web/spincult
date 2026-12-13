@@ -1,29 +1,10 @@
+import { Die } from "./Die";
 import { Magic } from "./Magic";
 import { Roulette } from "./Roulette";
 import { Coin } from "./Coin";
 import { theme, SectorArt, Trim } from "./WheelArt";
 import { palette, type Entry } from "./model";
 
-function Pips({ value }: { value: number }) {
-  const points = [
-    [0, 0],
-    [-13, -13],
-    [13, 13],
-    [13, -13],
-    [-13, 13],
-    [-13, 0],
-    [13, 0],
-  ];
-  return (
-    <g transform="translate(0,-120) scale(1.95)">
-      {points.map(([x, y], i) =>
-        (i === 0 ? value % 2 === 1 : i <= value - (value % 2)) ? (
-          <circle key={i} cx={x} cy={y} r={5.6} />
-        ) : null,
-      )}
-    </g>
-  );
-}
 function lines(label: string) {
   if (label.length < 12) return [label];
   const words = label.split(/\s+/),
@@ -78,23 +59,15 @@ function Label({ label, n, kind }: { label: string; n: number; kind: string }) {
     </text>
   );
 }
-function paint(kind: string, i: number, color: number) {
-  switch (kind) {
-    case "dice-roller":
-      return i % 2 ? "black" : "white";
-    default:
-      return palette[color];
-  }
-}
 export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
+  if (kind === "dice-roller") return <Die items={items} />;
   if (kind === "magic-8-ball") return <Magic items={items} />;
   if (kind === "roulette-wheel") return <Roulette items={items} />;
   if (kind === "coin-flip") return <Coin items={items} />;
   const style = theme(kind);
   const rim = style?.edge ?? "white";
   const n = items.length,
-    step = 360 / n,
-    dice = kind === "dice-roller";
+    step = 360 / n;
   const x = 196 * Math.sin((step * Math.PI) / 180),
     y = -196 * Math.cos((step * Math.PI) / 180);
   return (
@@ -105,7 +78,7 @@ export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
           ? style.colors[
               (kind === "food-wheel" ? color : i) % style.colors.length
             ]
-          : paint(kind, i, color);
+          : palette[color];
         return (
           <g key={i} transform={`rotate(${i * step})`}>
             <path
@@ -114,18 +87,11 @@ export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
               stroke={style?.line ?? (kind === "custom-wheel" ? "#0004" : fill)}
               strokeWidth={style || kind === "custom-wheel" ? 1 : 0.42}
             />
-            <g
-              transform={`rotate(${step / 2})`}
-              fill={style?.ink ?? (fill === "black" ? "white" : "#08090b")}
-            >
+            <g transform={`rotate(${step / 2})`} fill={style?.ink ?? "#08090b"}>
               {style && (
                 <SectorArt kind={kind} label={label} offset={i * step} />
               )}
-              {dice ? (
-                <Pips value={Number(label)} />
-              ) : (
-                <Label label={label} n={n} kind={kind} />
-              )}
+              <Label label={label} n={n} kind={kind} />
             </g>
           </g>
         );
