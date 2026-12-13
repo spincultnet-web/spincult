@@ -17,3 +17,4 @@
 - Added a stationary polished Magic 8 ball, a fading spin glow, silver rings, moon phases and star patterns. Reduced motion suppresses the aura.
 - Intensified the Magic 8 aura and added a short three-note chime with a soft echo on stop. Muting, navigation and new spins fade out the previous chime.
 - Refined both Dice Roll wheels with black and white shading, recessed pips, silver rims and spoke hubs. Added coverage for all six faces on each wheel with Roll Both.
+- Reduced Dice Roll pip diameters by about 8% without moving their centers.

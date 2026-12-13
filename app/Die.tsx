@@ -100,7 +100,7 @@ export function Die({ items }: { items: Entry[] }) {
                   key={x + "," + y}
                   cx={x}
                   cy={y}
-                  r={value === 1 ? 16 : 12}
+                  r={value === 1 ? 14.7 : 11}
                 />
               ))}
             </g>
