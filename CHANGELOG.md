@@ -1,6 +1,6 @@
 # Changes
 ## Unreleased
-- Explained how roulette and Dice Roll share the same spinning wheel design and why roulette uses a fixed pointer in place of a ball.
+- Added “Why no ball?” to the roulette FAQ after the double-zero question and restored the original play instructions.
 - Isolated development from the June 21 main branch. Recorded scope and release boundaries.
 
 ## 2026-12-13 · 1.0 preview

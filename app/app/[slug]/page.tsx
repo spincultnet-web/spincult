@@ -43,6 +43,12 @@ export default async function Page(props: Props) {
           <summary>{tool.question}</summary>
           <p>{tool.answer}</p>
         </details>
+        {tool.extraFaq?.map(({ question, answer }) => (
+          <details key={question}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
         <details>
           <summary>Is there a spin limit?</summary>
           <p>Spin as often as you like. No account is needed.</p>

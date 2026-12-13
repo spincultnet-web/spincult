@@ -9,6 +9,7 @@ export type Tool = {
   use: string;
   question: string;
   answer: string;
+  extraFaq?: { question: string; answer: string }[];
   removable?: boolean;
 };
 const decisions = "Decision Making",
@@ -94,9 +95,16 @@ export const tools: Tool[] = [
     ),
     description:
       "Explore the European single-zero wheel with 37 numbered sections.",
-    how: "Why no ball? At Spincult, everything is a wheel. We even turned a pair of dice into two spinning wheels! Roulette works the same way as all our spinners. The wheel spins and the arrow stays put. When the wheel stops, the arrow points to the winning number.",
+    how: "Spin and follow the top arc until one number settles under the pointer.",
     use: "Try predicting a color or exploring probability with friends. No bets or prizes.",
     question: "Why is there no double zero?",
+    extraFaq: [
+      {
+        question: "Why no ball?",
+        answer:
+          "At Spincult, everything is a wheel. We even turned a pair of dice into two spinning wheels! Roulette works the same way as all our spinners. The wheel spins and the arrow stays put. When the wheel stops, the arrow points to the winning number.",
+      },
+    ],
     answer:
       "The European layout has one green zero, 18 red numbers and 18 black numbers.",
   },
