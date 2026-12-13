@@ -1,3 +1,4 @@
+import { theme, SectorArt, Trim } from "./WheelArt";
 import { palette, type Entry } from "./model";
 
 function Pips({ value }: { value: number }) {
@@ -40,15 +41,23 @@ function Label({ label, n, kind }: { label: string; n: number; kind: string }) {
   const roulette = kind === "roulette-wheel",
     radial = n >= 10 || label.length > 9;
   const rows = lines(label);
-  const radius = roulette ? 171 : radial ? 121 : n === 2 ? 95 : 125;
-  const font = roulette
-    ? 14
-    : Math.min(
-        n === 2 ? 29 : n <= 8 ? 24 : 17,
-        Math.floor((n >= 16 ? 22 : n >= 10 ? 37 : 54) / rows.length),
-        (radial ? 126 : Math.min(174, 620 / n)) /
-          (Math.max(...rows.map((l) => l.length)) * 0.74),
-      );
+  const style = theme(kind);
+  const radius =
+    style?.radius ?? (roulette ? 171 : radial ? 121 : n === 2 ? 95 : 125);
+  const font = style
+    ? Math.min(
+        16,
+        (kind === "movie-wheel" ? 118 : 92) /
+          (Math.max(...rows.map((l) => l.length)) * 0.72),
+      )
+    : roulette
+      ? 14
+      : Math.min(
+          n === 2 ? 29 : n <= 8 ? 24 : 17,
+          Math.floor((n >= 16 ? 22 : n >= 10 ? 37 : 54) / rows.length),
+          (radial ? 126 : Math.min(174, 620 / n)) /
+            (Math.max(...rows.map((l) => l.length)) * 0.74),
+        );
   return (
     <text
       textAnchor="middle"
@@ -87,6 +96,10 @@ function paint(kind: string, i: number, color: number) {
   }
 }
 export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
+  const style = theme(kind);
+  const rim =
+    style?.edge ??
+    (kind === "roulette-wheel" || kind === "coin-flip" ? "#eab308" : "white");
   const n = items.length,
     step = 360 / n,
     magic = kind === "magic-8-ball",
@@ -97,21 +110,27 @@ export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
     y = -196 * Math.cos((step * Math.PI) / 180);
   return (
     <svg viewBox="-200 -200 400 400" aria-hidden="true">
-      <circle r="199" fill={roulette || coin ? "#eab308" : "white"} />
+      <circle r="199" fill={rim} />
       {items.map(({ label, color }, i) => {
-        const fill = paint(kind, i, color);
+        const fill = style
+          ? style.colors[i % style.colors.length]
+          : paint(kind, i, color);
         return (
           <g key={i} transform={`rotate(${i * step})`}>
             <path
               d={`M0 0 L0 -196 A196 196 0 0 1 ${x} ${y} Z`}
               fill={fill}
-              stroke={kind === "custom-wheel" ? "#0004" : fill}
-              strokeWidth={kind === "custom-wheel" ? 1 : 0.42}
+              stroke={style?.line ?? (kind === "custom-wheel" ? "#0004" : fill)}
+              strokeWidth={style || kind === "custom-wheel" ? 1 : 0.42}
             />
             <g
               transform={`rotate(${step / 2})`}
-              fill={magic || roulette || fill === "black" ? "white" : "#08090b"}
+              fill={
+                style?.ink ??
+                (magic || roulette || fill === "black" ? "white" : "#08090b")
+              }
             >
+              {style && <SectorArt kind={kind} label={label} />}
               {dice ? (
                 <Pips value={Number(label)} />
               ) : (
@@ -121,18 +140,17 @@ export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
           </g>
         );
       })}
-      <circle
-        r="196"
-        fill="none"
-        stroke={roulette || coin ? "#eab308" : "white"}
-        strokeWidth="6"
-      />
-      <circle
-        r="12"
-        fill={coin ? "#fff094" : "#ccd1da"}
-        stroke="#717682"
-        strokeWidth="2"
-      />
+      <circle r="196" fill="none" stroke={rim} strokeWidth="6" />
+      {style ? (
+        <Trim kind={kind} />
+      ) : (
+        <circle
+          r="12"
+          fill={coin ? "#fff094" : "#ccd1da"}
+          stroke="#717682"
+          strokeWidth="2"
+        />
+      )}
     </svg>
   );
 }

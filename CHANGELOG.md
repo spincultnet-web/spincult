@@ -8,3 +8,4 @@
 - Added editable local wheels, share links and manual removal on Food and Custom.
 - Added English guides, metadata, information pages, sitemap, robots, optional measurement and inactive placement styles.
 - Added unit and Chromium regression coverage.
+- Gave Movie a cinema reel and marquee, Chore a mint checklist with task pictograms, and Zodiac a night sky with individual sign symbols. Kept Food and spin mechanics unchanged.
