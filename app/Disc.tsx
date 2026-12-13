@@ -38,22 +38,20 @@ function lines(label: string) {
   return rows;
 }
 function Label({ label, n, kind }: { label: string; n: number; kind: string }) {
-  const roulette = kind === "roulette-wheel",
-    radial =
-      kind === "food-wheel" ||
-      kind === "workout-wheel" ||
-      n >= 10 ||
-      label.length > 9;
-  const rows = kind === "workout-wheel" ? label.split(" ") : lines(label);
   const style = theme(kind);
+  const roulette = kind === "roulette-wheel",
+    radial = !!style || n >= 10 || label.length > 9;
+  const rows = kind === "workout-wheel" ? label.split(" ") : lines(label);
   const radius =
     style?.radius ?? (roulette ? 171 : radial ? 121 : n === 2 ? 95 : 125);
   const font = style
-    ? Math.min(
-        kind === "workout-wheel" || kind === "food-wheel" ? 18 : 16,
-        (kind === "movie-wheel" ? 118 : kind === "food-wheel" ? 82 : 92) /
-          (Math.max(...rows.map((l) => l.length)) * 0.72),
-      )
+    ? "font" in style && typeof style.font === "number"
+      ? style.font
+      : Math.min(
+          kind === "workout-wheel" || kind === "food-wheel" ? 18 : 16,
+          (kind === "movie-wheel" ? 118 : kind === "food-wheel" ? 82 : 92) /
+            (Math.max(...rows.map((l) => l.length)) * 0.72),
+        )
     : roulette
       ? 14
       : Math.min(
@@ -83,10 +81,6 @@ function Label({ label, n, kind }: { label: string; n: number; kind: string }) {
 }
 function paint(kind: string, i: number, color: number) {
   switch (kind) {
-    case "yes-no-wheel":
-      return i % 2 ? "#ef4444" : "#22c55e";
-    case "truth-or-dare":
-      return i % 2 ? "#ff8b67" : "#6edcfe";
     case "coin-flip":
       return i ? "#eab308" : "#facc15";
     case "roulette-wheel":
@@ -136,7 +130,9 @@ export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
                 (magic || roulette || fill === "black" ? "white" : "#08090b")
               }
             >
-              {style && <SectorArt kind={kind} label={label} />}
+              {style && (
+                <SectorArt kind={kind} label={label} offset={i * step} />
+              )}
               {dice ? (
                 <Pips value={Number(label)} />
               ) : (

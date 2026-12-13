@@ -63,8 +63,15 @@ export function Spinner({
         : 1;
       const angle = end - (end - start) * (1 - progress) ** 3;
       const sector = (a: number) => Math.floor((a * count) / 360);
-      if (discs.current[i])
-        discs.current[i].style.transform = "rotate(" + angle + "deg)";
+      const disc = discs.current[i];
+      if (disc) {
+        disc.style.transform = "rotate(" + angle + "deg)";
+        if (kind === "yes-no-wheel")
+          disc.style.setProperty(
+            "--counter-turn",
+            360 - 180 / count - angle + "deg",
+          );
+      }
       if (
         audible.current &&
         progress < 1 &&

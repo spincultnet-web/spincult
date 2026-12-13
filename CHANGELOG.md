@@ -11,3 +11,4 @@
 - Gave Movie a cinema reel and marquee, Chore a mint checklist with task pictograms, and Zodiac a night sky with individual sign symbols. Kept Food and spin mechanics unchanged.
 - Added movement pictograms and a dumbbell hub to Workout. Aligned every label with its sector as on Chore and split longer names over two lines.
 - Illustrated all twelve Food choices and added a plate with cutlery. Food icons and colors stay with their choices through removal and reset.
+- Added white ticks and crosses with a gold question mark to Yes / No. Added angels, devils, a star border and comedy and tragedy masks to Truth or Dare. Both keep eight alternating sectors.

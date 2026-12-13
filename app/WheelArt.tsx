@@ -1,3 +1,11 @@
+import {
+  decision,
+  party,
+  ChoiceMark,
+  PartyFace,
+  QuestionHub,
+  TheatreHub,
+} from "./ChoiceArt";
 import { Dish, food, TableSetting } from "./FoodArt";
 const movie = {
   colors: ["#b61e37", "#241a27"],
@@ -29,6 +37,10 @@ const zodiac = {
 };
 export function theme(kind: string) {
   switch (kind) {
+    case "yes-no-wheel":
+      return decision;
+    case "truth-or-dare":
+      return party;
     case "food-wheel":
       return food;
     case "workout-wheel":
@@ -128,7 +140,18 @@ function Movement({ label }: { label: string }) {
     </g>
   );
 }
-export function SectorArt({ kind, label }: { kind: string; label: string }) {
+export function SectorArt({
+  kind,
+  label,
+  offset,
+}: {
+  kind: string;
+  label: string;
+  offset: number;
+}) {
+  if (kind === "yes-no-wheel")
+    return <ChoiceMark offset={offset} yes={label === "YES"} />;
+  if (kind === "truth-or-dare") return <PartyFace angel={label === "TRUTH"} />;
   if (kind === "food-wheel") return <Dish label={label} />;
   if (kind === "movie-wheel") return null;
   if (kind === "workout-wheel") return <Movement label={label} />;
@@ -154,6 +177,8 @@ export function SectorArt({ kind, label }: { kind: string; label: string }) {
   );
 }
 export function Trim({ kind }: { kind: string }) {
+  if (kind === "yes-no-wheel") return <QuestionHub />;
+  if (kind === "truth-or-dare") return <TheatreHub />;
   if (kind === "food-wheel") return <TableSetting />;
   if (kind === "movie-wheel")
     return (
