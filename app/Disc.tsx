@@ -1,3 +1,4 @@
+import { Coin } from "./Coin";
 import { theme, SectorArt, Trim } from "./WheelArt";
 import { palette, type Entry } from "./model";
 
@@ -81,8 +82,6 @@ function Label({ label, n, kind }: { label: string; n: number; kind: string }) {
 }
 function paint(kind: string, i: number, color: number) {
   switch (kind) {
-    case "coin-flip":
-      return i ? "#eab308" : "#facc15";
     case "roulette-wheel":
       return !i ? "green" : i % 2 ? "#dc1717" : "black";
     case "dice-roller":
@@ -94,16 +93,14 @@ function paint(kind: string, i: number, color: number) {
   }
 }
 export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
+  if (kind === "coin-flip") return <Coin items={items} />;
   const style = theme(kind);
-  const rim =
-    style?.edge ??
-    (kind === "roulette-wheel" || kind === "coin-flip" ? "#eab308" : "white");
+  const rim = style?.edge ?? (kind === "roulette-wheel" ? "#eab308" : "white");
   const n = items.length,
     step = 360 / n,
     magic = kind === "magic-8-ball",
     roulette = kind === "roulette-wheel",
-    dice = kind === "dice-roller",
-    coin = kind === "coin-flip";
+    dice = kind === "dice-roller";
   const x = 196 * Math.sin((step * Math.PI) / 180),
     y = -196 * Math.cos((step * Math.PI) / 180);
   return (
@@ -146,12 +143,7 @@ export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
       {style ? (
         <Trim kind={kind} />
       ) : (
-        <circle
-          r="12"
-          fill={coin ? "#fff094" : "#ccd1da"}
-          stroke="#717682"
-          strokeWidth="2"
-        />
+        <circle r="12" fill="#ccd1da" stroke="#717682" strokeWidth="2" />
       )}
     </svg>
   );
