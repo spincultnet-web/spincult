@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Disc } from "./Disc";
 import { entries, landing, underPointer, type Entry } from "./model";
-import { tone, unlock } from "./audio";
+import { magicChime, tone, unlock } from "./audio";
 import { record } from "./Tracking";
 
 const second = entries(["4", "1", "5", "3", "6", "2"]);
@@ -34,8 +34,13 @@ export function Spinner({
     angles.current = [360 - 180 / items.length, 330];
   }, [items]);
   const audible = useRef(sound);
+  const silenceChime = useRef<(() => void) | undefined>(undefined);
   useEffect(() => {
     audible.current = sound;
+    return () => {
+      silenceChime.current?.();
+      silenceChime.current = undefined;
+    };
   }, [sound]);
   useEffect(() => {
     const ids = frames.current;
@@ -43,6 +48,7 @@ export function Spinner({
   }, []);
   function spin(i: number) {
     if (frames.current[i]) return;
+    silenceChime.current?.();
     if (sound) unlock();
     const count = groups[i].length,
       start = angles.current[i];
@@ -92,7 +98,10 @@ export function Spinner({
       if (!dice) setResult(underPointer(end, count));
       if (!frames.current.some(Boolean)) {
         onBusy?.(false);
-        if (audible.current) tone(true);
+        if (audible.current) {
+          if (magic) silenceChime.current = magicChime();
+          else tone(true);
+        }
       }
       record("wheel_spin", kind);
     }

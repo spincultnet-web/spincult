@@ -280,10 +280,21 @@ fieldset button:hover,
   border-radius: 50%;
   opacity: 0;
   box-shadow:
-    0 0 1.3cqw 0.6cqw #cdeeff,
-    0 0 3cqw 1.1cqw #786bff,
-    0 0 5cqw 2cqw #9a41ffb0;
-  transition: opacity 0.85s ease-out;
+    0 0 0.65cqw 0.38cqw #f0fbff,
+    0 0 1.7cqw 0.85cqw #73cdff,
+    0 0 3.2cqw 1.65cqw #6847ff,
+    0 0 6cqw 2.6cqw #a434ffcc;
+  transition: opacity 1.2s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .viewport:has(.eight) {
+    transition: box-shadow 1.2s ease-out;
+  }
+  .viewport:disabled:has(.eight) {
+    box-shadow:
+      0 0 12px 3px #98baffcf,
+      0 0 32px 7px #713cff9c;
+  }
 }
 .viewport:disabled .eight::before {
   opacity: 1;

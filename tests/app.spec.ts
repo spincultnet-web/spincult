@@ -164,3 +164,38 @@ test("Food keeps each illustration and color through removal and reset", async (
   await page.getByRole("button", { name: "RESET", exact: true }).click();
   expect(await artwork()).toEqual(original);
 });
+test("Magic 8 ends with a chime only when sound is enabled", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const original = AudioContext.prototype.createOscillator;
+    AudioContext.prototype.createOscillator = function () {
+      const osc = original.call(this);
+      const schedule = osc.frequency.setValueAtTime.bind(osc.frequency);
+      osc.frequency.setValueAtTime = (value, time) => {
+        const log = document.body.dataset;
+        log.notes = (log.notes ?? "") + Math.round(value) + ",";
+        return schedule(value, time);
+      };
+      return osc;
+    };
+  });
+  await page.goto("/app/magic-8-ball");
+  const spin = page.locator(".primary");
+  await spin.click();
+  await expect(spin).toBeEnabled();
+  expect(await page.locator("body").getAttribute("data-notes")).toBeNull();
+  await page.locator(".bar button").click();
+  await spin.click();
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-notes",
+    "659,659,988,988,1319,1319,",
+  );
+  await page.locator(".bar button").click();
+  await spin.click();
+  await expect(spin).toBeEnabled();
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-notes",
+    "659,659,988,988,1319,1319,",
+  );
+});
