@@ -1,3 +1,4 @@
+import { Magic } from "./Magic";
 import { Roulette } from "./Roulette";
 import { Coin } from "./Coin";
 import { theme, SectorArt, Trim } from "./WheelArt";
@@ -81,20 +82,18 @@ function paint(kind: string, i: number, color: number) {
   switch (kind) {
     case "dice-roller":
       return i % 2 ? "black" : "white";
-    case "magic-8-ball":
-      return ["#0f172a", "#1e3a8a", "#172554", "#1d4ed8"][i % 4];
     default:
       return palette[color];
   }
 }
 export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
+  if (kind === "magic-8-ball") return <Magic items={items} />;
   if (kind === "roulette-wheel") return <Roulette items={items} />;
   if (kind === "coin-flip") return <Coin items={items} />;
   const style = theme(kind);
   const rim = style?.edge ?? "white";
   const n = items.length,
     step = 360 / n,
-    magic = kind === "magic-8-ball",
     dice = kind === "dice-roller";
   const x = 196 * Math.sin((step * Math.PI) / 180),
     y = -196 * Math.cos((step * Math.PI) / 180);
@@ -117,9 +116,7 @@ export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
             />
             <g
               transform={`rotate(${step / 2})`}
-              fill={
-                style?.ink ?? (magic || fill === "black" ? "white" : "#08090b")
-              }
+              fill={style?.ink ?? (fill === "black" ? "white" : "#08090b")}
             >
               {style && (
                 <SectorArt kind={kind} label={label} offset={i * step} />
