@@ -4,7 +4,7 @@ English, free, unlimited, no sign-in. Preserve the black background, yellow high
 
 ## Navigation and content
 Generate collapsible nonempty groups from the catalogue. Highlight selection, scroll the menu independently, show local Favorites only when populated and search at 15 tools. Keep copy separate for later translation.
-- Decision Making — Yes / No, Coin Flip, Food Wheel, Movie Wheel, Chore Wheel, Workout Wheel
+- Decision Making — Yes / No, Coin Flip, Food Wheel, Movie Wheel, Chore Wheel, Activity Wheel (Walking, Running, Cycling, Swimming, Strength, Yoga, Stretching, Rest Day)
 - Games & Fun — Roulette (37, European single zero), Dice Roll (two independent black and white pip wheels), Magic 8 (14 answers, stationary 8), Truth or Dare, Zodiac Wheel
 - Custom Wheels — Custom Wheel
 

@@ -240,3 +240,31 @@ test("Roll Both places each die face under its own arrow", async ({ page }) => {
     expect(faces).toEqual(indices.map((index, j) => [order[j][index], true]));
   }
 });
+test("Activity Wheel keeps the old link and favorite", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "spincult:favorites",
+      JSON.stringify(["workout-wheel"]),
+    ),
+  );
+  await page.goto("/app/workout-wheel");
+  await expect(page).toHaveURL(/\/app\/activity-wheel$/);
+  await expect(page.locator("h1")).toContainText("ACTIVITY WHEEL");
+  await expect(
+    page.locator("nav details").first().locator("summary"),
+  ).toHaveText("Favorites");
+  await expect(page.locator('nav a[href="/app/activity-wheel"]')).toHaveCount(
+    2,
+  );
+  await expect(page.locator(".disc svg text")).toHaveText([
+    "WALKING",
+    "RUNNING",
+    "CYCLING",
+    "SWIMMING",
+    "STRENGTH",
+    "YOGA",
+    "STRETCHING",
+    "RESTDAY",
+  ]);
+});

@@ -19,7 +19,15 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     queueMicrotask(() => {
       mute(read("sound") === true);
       if (Array.isArray(saved))
-        setFavorites(saved.filter((x) => tools.some((t) => t.slug === x)));
+        setFavorites(
+          Array.from(
+            new Set(
+              saved
+                .map((x) => (x === "workout-wheel" ? "activity-wheel" : x))
+                .filter((x) => tools.some((t) => t.slug === x)),
+            ),
+          ),
+        );
     });
   }, []);
   useEffect(() => {

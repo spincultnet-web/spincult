@@ -21,7 +21,7 @@ const chore = {
   line: "#ffffff",
   radius: 110,
 };
-const workout = {
+const activity = {
   colors: ["#c2f751", "#f2ffd2", "#ff974f", "#ffe1ac"],
   ink: "#19281d",
   edge: "#efffc8",
@@ -43,8 +43,8 @@ export function theme(kind: string) {
       return party;
     case "food-wheel":
       return food;
-    case "workout-wheel":
-      return workout;
+    case "activity-wheel":
+      return activity;
     case "movie-wheel":
       return movie;
     case "chore-wheel":
@@ -90,30 +90,36 @@ const signs: Record<string, string> = {
   PISCES: "M4 2q11 10 0 20M20 2q-11 10 0 20M2 12h20",
 };
 const movements: Record<string, { head?: [number, number]; path: string }> = {
-  SQUATS: { head: [13, 3], path: "M12 7L6 14H16L14 22H18M12 7H22" },
-  WALK: {
+  WALKING: {
     head: [14, 3],
     path: "M13 7L10 14L5 22M10 14L16 17L18 22M5 13L8 8L13 7L16 12H20",
   },
-  "ARM CIRCLES": {
-    head: [12, 4],
-    path: "M12 8V15L8 22M12 15L16 22M3 9H21M5 5A4 4 0 1 0 5 13M19 5A4 4 0 1 1 19 13",
+  RUNNING: {
+    head: [17, 3],
+    path: "M4 10L10 6L14 7L18 12L22 9M14 7L9 14L16 16L19 22M9 14L6 18L1 16",
   },
-  "WALL PUSHUPS": {
-    head: [15, 4],
-    path: "M21 2V22M4 22L13 8L17 11L21 7M4 22H8",
+  CYCLING: {
+    head: [15, 3],
+    path: "M5 13a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9M19 13a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9M12 6L7 11L13 14L11 20M12 6L16 10H20",
   },
-  MARCH: {
+  SWIMMING: {
+    head: [18, 10],
+    path: "M2 14L13 10L8 4L3 7M1 16Q4 19 7 16Q10 19 13 16Q16 19 19 16L23 18M1 21Q4 24 7 21Q10 24 13 21Q16 24 19 21L23 23",
+  },
+  STRENGTH: {
+    head: [12, 8],
+    path: "M1 4H23M2 2V6M5 1V7M19 1V7M22 2V6M7 4L8 11L12 12L16 11L17 4M12 12V16M7 23L8 17L12 16L16 17L17 23",
+  },
+  YOGA: {
     head: [12, 3],
-    path: "M12 7V14L10 22H13M12 14L19 13V19M4 6L6 11L12 7L16 10L20 6",
+    path: "M12 7V14M2 14L6 13L9 8L12 7L15 8L18 13L22 14M12 17Q1 12 3 19Q5 23 14 20L19 18M12 17Q23 12 21 19Q19 23 10 20L5 18",
   },
-  REST: { path: "M12 2A10 10 0 1 1 12 22A10 10 0 1 1 12 2M9 8V16M15 8V16" },
-  "SIDE STEPS": {
-    head: [12, 3],
-    path: "M12 7V14L3 21M12 14L18 21M5 12L8 7H16L19 12M2 3H7M4 1L2 3L4 5M17 3H22M20 1L22 3L20 5",
+  STRETCHING: {
+    head: [13, 4],
+    path: "M4 22L10 14L13 22H22M10 14L9 7L19 10L22 15M9 7Q5 1 10 1H18",
   },
-  "HEEL RAISES": {
-    path: "M12 2L10 14L18 19H22V22H15L5 16L7 2M2 11V4M0 6L2 4L4 6",
+  "REST DAY": {
+    path: "M19 16A10 10 0 0 1 8 3A10 10 0 1 0 19 16ZM14 3H21L14 10H21",
   },
 };
 function Movement({ label }: { label: string }) {
@@ -121,7 +127,7 @@ function Movement({ label }: { label: string }) {
   return (
     <g
       transform="translate(-19 -183) scale(1.58)"
-      stroke={workout.ink}
+      stroke={activity.ink}
       fill="none"
       strokeWidth="2.1"
       strokeLinecap="round"
@@ -133,7 +139,7 @@ function Movement({ label }: { label: string }) {
           cy={head[1]}
           r="2.35"
           stroke="none"
-          fill={workout.ink}
+          fill={activity.ink}
         />
       )}
       <path d={path} />
@@ -154,7 +160,7 @@ export function SectorArt({
   if (kind === "truth-or-dare") return <PartyFace angel={label === "TRUTH"} />;
   if (kind === "food-wheel") return <Dish label={label} />;
   if (kind === "movie-wheel") return null;
-  if (kind === "workout-wheel") return <Movement label={label} />;
+  if (kind === "activity-wheel") return <Movement label={label} />;
   const sky = kind === "zodiac-wheel";
   return (
     <g
@@ -207,12 +213,12 @@ export function Trim({ kind }: { kind: string }) {
         <circle r="5" fill="#221721" />
       </>
     );
-  if (kind === "workout-wheel")
+  if (kind === "activity-wheel")
     return (
       <>
-        <circle r="37" fill={workout.ink} stroke="white" strokeWidth="3" />
+        <circle r="37" fill={activity.ink} stroke="white" strokeWidth="3" />
         <g
-          stroke={workout.colors[0]}
+          stroke={activity.colors[0]}
           strokeWidth="5"
           strokeLinecap="round"
           transform="rotate(-30)"

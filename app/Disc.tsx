@@ -24,13 +24,13 @@ function lines(label: string) {
 function Label({ label, n, kind }: { label: string; n: number; kind: string }) {
   const style = theme(kind);
   const radial = !!style || n >= 10 || label.length > 9;
-  const rows = kind === "workout-wheel" ? label.split(" ") : lines(label);
+  const rows = kind === "activity-wheel" ? label.split(" ") : lines(label);
   const radius = style?.radius ?? (radial ? 121 : n === 2 ? 95 : 125);
   const font = style
     ? "font" in style && typeof style.font === "number"
       ? style.font
       : Math.min(
-          kind === "workout-wheel" || kind === "food-wheel" ? 18 : 16,
+          kind === "activity-wheel" || kind === "food-wheel" ? 18 : 16,
           (kind === "movie-wheel" ? 118 : kind === "food-wheel" ? 82 : 92) /
             (Math.max(...rows.map((l) => l.length)) * 0.72),
         )

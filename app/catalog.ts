@@ -157,18 +157,19 @@ export const tools: Tool[] = [
     answer: "No. Each sign has an equal chance on every spin.",
   },
   {
-    slug: "workout-wheel",
-    name: "WORKOUT WHEEL",
+    slug: "activity-wheel",
+    name: "ACTIVITY WHEEL",
     icon: "💪",
     category: decisions,
     items: list(
-      "SQUATS|WALK|ARM CIRCLES|WALL PUSHUPS|MARCH|REST|SIDE STEPS|HEEL RAISES",
+      "WALKING|RUNNING|CYCLING|SWIMMING|STRENGTH|YOGA|STRETCHING|REST DAY",
     ),
-    description: "Randomly choose a movement or a rest break.",
+    description:
+      "Pick today’s activity from seven options, from walking and cycling to yoga and strength training. The eighth spot is a rest day.",
     how: "Spin for an idea. Choose a pace and duration that suit you and skip unsuitable activities.",
-    use: "Add variety to short breaks from your desk.",
-    question: "Can I set my own exercises?",
-    answer: "Use Custom Wheel to make a list of familiar movements.",
+    use: "Use it when you’re torn between a bike ride, a swim and a quiet day off.",
+    question: "Can I choose my own activities?",
+    answer: "Yes. Add your favorite activities to Custom Wheel, one per line.",
   },
   {
     slug: "custom-wheel",

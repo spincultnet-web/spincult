@@ -19,3 +19,4 @@
 - Refined both Dice Roll wheels with black and white shading, recessed pips, silver rims and spoke hubs. Added coverage for all six faces on each wheel with Roll Both.
 - Reduced Dice Roll pip diameters by about 8% without moving their centers.
 - Moved Workout Wheel directly after Chore Wheel in Decision Making and removed the empty Fitness group. Its URL is unchanged.
+- Renamed Workout Wheel to Activity Wheel with seven activity pictograms and a rest day. Redirected the old route and retained existing favorites.
