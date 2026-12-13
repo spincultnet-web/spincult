@@ -1,0 +1,19 @@
+# Spincult 1.0
+
+English, free, unlimited, no sign-in. Preserve the black background, yellow highlights, navy sidebar, dark controls, bright wheels and tagline “Everything is a wheel.” Keep six featured tools and “…and more” on the landing page. START NOW opens /app with a yellow spoke logo, tagline and invitation to choose. Never preselect a wheel. Open the mobile menu initially and close on selection. A direct tool link opens that tool.
+
+## Navigation and content
+Generate collapsible nonempty groups from the catalogue. Highlight selection, scroll the menu independently, show local Favorites only when populated and search at 15 tools. Keep copy separate for later translation.
+- Decision Making — Yes / No, Coin Flip, Food Wheel, Movie Wheel, Chore Wheel
+- Games & Fun — Roulette (37, European single zero), Dice Roll (two independent black and white pip wheels), Magic 8 (14 answers, stationary 8), Truth or Dare, Zodiac Wheel
+- Fitness — Workout Wheel
+- Custom Wheels — Custom Wheel
+
+## Interaction
+Only the pointer indicates a result. No text readout or popup. Equal sectors, independent spins, protect against repeated input. Keep separate dice controls. Trial wheel taps, Space outside controls and Roll Both. Optional remembered sound, boundary ticks tied to rotation, soft stop tone, no music. Respect reduced motion.
+Custom wheels support a title, 2–24 entries, paste, edit, shuffle, automatic colors, multiple local saves and shareable snapshots including order and colors. Offer native mobile sharing and clipboard fallback. Recipients can play, edit and save. No database.
+Offer optional manual removal for Food and Custom only, initially off. Allow removal only after stopping and only above two entries. Redistribute equally and reset to the original set.
+
+## Discovery and operations
+Unique tool URLs and metadata, description, how-to, use cases and FAQ below the app. Sitemap, robots, About, Contact, Privacy and Terms. Prepare Vercel Analytics, GA4 and Search Console, gated by configuration and consent. Count usage without user text, shared payloads or names. Verify tracking before launch.
+No active advertising. Future placements beside the wheel on wide screens and below controls everywhere. No overlays, popups, interference, sound, shifts or interstitials. Premium wheels and additional languages are future options. Owner alone authorizes production.

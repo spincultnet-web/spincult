@@ -1,0 +1,86 @@
+"use client";
+import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { read, write } from "./model";
+const id = process.env.NEXT_PUBLIC_GA_ID;
+const vercel = process.env.NEXT_PUBLIC_VERCEL_ANALYTICS === "1";
+const enabled = vercel || !!id;
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+  }
+}
+function tag(...args: unknown[]) {
+  if (!id) return;
+  window.dataLayer ??= [];
+  // The Google tag consumes the arguments object of each gtag invocation.
+  // eslint-disable-next-line prefer-rest-params
+  window.dataLayer.push(arguments);
+  void args;
+}
+export function record(
+  event: "wheel_spin" | "wheel_created" | "wheel_shared",
+  slug: string,
+) {
+  if (enabled && read("analytics") === true && window.dataLayer)
+    tag("event", event, { wheel: slug });
+}
+export default function Tracking() {
+  const [choice, set] = useState<boolean | null>(null);
+  const path = usePathname();
+  useEffect(() => {
+    const v = read("analytics");
+    if (typeof v === "boolean") queueMicrotask(() => set(v));
+  }, []);
+  useEffect(() => {
+    if (!choice || !id) return;
+    if (!window.dataLayer) {
+      tag("js", new Date());
+      const script = document.createElement("script");
+      script.async = true;
+      script.src =
+        "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+      document.head.append(script);
+    }
+    tag("config", id, {
+      send_page_view: false,
+      page_location: location.origin + path,
+      page_referrer: "",
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+    tag("event", "page_view", { page_location: location.origin + path });
+  }, [choice, path]);
+  if (!enabled) return null;
+  function choose(v: boolean) {
+    write("analytics", v);
+    set(v);
+    if (choice && !v) location.reload();
+  }
+  if (choice === null)
+    return (
+      <div className="consent">
+        Allow optional analytics to measure visits and wheel usage?{" "}
+        <Link href="/privacy">Privacy</Link>{" "}
+        <button onClick={() => choose(false)}>Decline</button>{" "}
+        <button onClick={() => choose(true)}>Allow</button>
+      </div>
+    );
+  return (
+    <>
+      {choice && vercel && (
+        <Analytics
+          beforeSend={(e) => ({
+            ...e,
+            url: location.origin + location.pathname,
+          })}
+        />
+      )}
+      <button onClick={() => choose(!choice)}>
+        Turn analytics {choice ? "off" : "on"}
+      </button>
+    </>
+  );
+}

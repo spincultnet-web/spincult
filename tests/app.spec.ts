@@ -1,0 +1,123 @@
+import { test, expect } from "@playwright/test";
+import { tools } from "../app/catalog";
+for (const width of [360, 1280]) {
+  test("navigation and alignment at " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto("/");
+    await page.getByText("START NOW").first().click();
+    await expect(page.locator("nav")).toBeVisible();
+    await expect(page.locator(".viewport")).toHaveCount(0);
+    await page.locator(".row button").first().click();
+    await expect(page.getByText("Favorites", { exact: true })).toBeVisible();
+    await page.reload();
+    await expect(page.getByText("Favorites", { exact: true })).toBeVisible();
+    for (const tool of tools) {
+      if (!(await page.locator("nav").isVisible()))
+        await page.locator(".menu").click();
+      await page
+        .locator('nav a[href="/app/' + tool.slug + '"]')
+        .last()
+        .click();
+      await expect(page.locator("h1")).toContainText(tool.name);
+      if (width < 780) await expect(page.locator("nav")).toBeHidden();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+      if (!tool.items.length) continue;
+      const wheel = page.locator(".viewport").first();
+      await wheel.click();
+      await expect(page.locator(".primary").first()).toBeEnabled();
+      const offset = await page
+        .locator(".unit")
+        .first()
+        .evaluate((el) => {
+          const arrow = el.querySelector(".arrow")!.getBoundingClientRect(),
+            wheel = el.querySelector(".disc")!.getBoundingClientRect();
+          return Math.abs(
+            arrow.x + arrow.width / 2 - wheel.x - wheel.width / 2,
+          );
+        });
+      expect(offset).toBeLessThan(1);
+    }
+    expect(errors).toEqual([]);
+  });
+}
+test("custom saves, removal, reset, sharing and editing", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/app/custom-wheel");
+  await page.getByLabel("Wheel title").fill("Test");
+  await page.locator("textarea").fill("A\nB\nC");
+  await page.locator(".primary").click();
+  await page.getByText("Save", { exact: true }).click();
+  await page.getByLabel("Allow removal").check();
+  await expect(page.getByText("REMOVE", { exact: true })).toHaveCount(0);
+  await page.locator(".primary").click();
+  await page.getByText("REMOVE", { exact: true }).click();
+  await expect(page.locator("svg path")).toHaveCount(2);
+  await page.getByText("RESET", { exact: true }).click();
+  await expect(page.locator("svg path")).toHaveCount(3);
+  await page.getByText("Shuffle", { exact: true }).click();
+  const items = await page.locator("svg").innerHTML();
+  await page.getByText("SHARE WHEEL").click();
+  await expect(page.getByRole("status")).toContainText("Link copied");
+  const url = await page.evaluate(() => navigator.clipboard.readText());
+  await page.goto("/app");
+  await page.goto(url);
+  await expect(page.locator(".wheelTitle")).toHaveText("Test");
+  expect(await page.locator("svg").innerHTML()).toEqual(items);
+  await page.getByText("Edit", { exact: true }).click();
+  await page.getByLabel("Wheel title").fill("Second");
+  await page.locator(".primary").click();
+  await page.getByText("Save", { exact: true }).click();
+  await expect(page.locator("select option")).toHaveCount(3);
+});
+test("independent dice, keyboard, ticks and stop", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    const original = AudioContext.prototype.createOscillator;
+    AudioContext.prototype.createOscillator = function () {
+      const o = original.call(this);
+      const schedule = o.frequency.setValueAtTime.bind(o.frequency);
+      o.frequency.setValueAtTime = (value, time) => {
+        document.body.dataset.frequency = String(value);
+        return schedule(value, time);
+      };
+      return o;
+    };
+  });
+  await page.goto("/app/dice-roller");
+  await page.locator(".bar button").click();
+  await page.reload();
+  await expect(page.locator(".bar button")).toContainText("Sound on");
+  const dice = page.locator(".disc");
+  const before = await dice.last().getAttribute("style");
+  await page.locator(".primary").first().click();
+  await expect(page.locator(".primary").first()).toBeDisabled();
+  await expect(page.locator("body")).toHaveAttribute("data-frequency", "1300");
+  await expect(page.locator(".primary").first()).toBeEnabled();
+  await expect(page.locator("body")).toHaveAttribute("data-frequency", "880");
+  expect(await dice.last().getAttribute("style")).toBe(before);
+  await page.locator("h1").click();
+  await page.keyboard.press("Space");
+  await expect(page.locator(".primary:disabled")).toHaveCount(2);
+});
+test("switching tools mid-spin never transfers motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/app/food-wheel");
+  await page.locator(".primary").click();
+  await expect(page.locator(".primary")).toBeDisabled();
+  await page.locator('a[href="/app/magic-8-ball"]').click();
+  await expect(page.locator("h1")).toContainText("MAGIC 8");
+  await expect(page.locator(".primary")).toBeEnabled();
+  const rotation = await page.locator(".disc").getAttribute("style");
+  await page.waitForTimeout(200);
+  expect(await page.locator(".disc").getAttribute("style")).toEqual(rotation);
+  await page.locator(".viewport").click();
+  await expect(page.locator(".primary")).toBeDisabled();
+  await expect(page.locator(".eight")).toHaveCSS("transform", "none");
+});

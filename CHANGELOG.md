@@ -1,0 +1,10 @@
+# Changes
+## Unreleased
+- Isolated development from the June 21 main branch. Recorded scope and release boundaries.
+
+## 2026-12-13 · 1.0 preview
+- Replaced shared page logic with route-specific wheels and independent animations. Added keyboard and touch input, optional audio, reduced motion and a joint dice roll.
+- Added the welcome screen, collapsible categories, favorites and six more wheels. Kept the six featured links on the landing page.
+- Added editable local wheels, share links and manual removal on Food and Custom.
+- Added English guides, metadata, information pages, sitemap, robots, optional measurement and inactive placement styles.
+- Added unit and Chromium regression coverage.
