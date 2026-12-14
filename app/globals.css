@@ -10,6 +10,46 @@ body {
   color: white;
   font-family: Arial, Helvetica, sans-serif;
 }
+/* Reserve the banner's actual height, even when text wraps or zooms. */
+body {
+  display: grid;
+  height: 100dvh;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+.site {
+  overflow: auto;
+  container-type: size;
+}
+.consent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--yellow);
+  background: black;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  max-height: 45dvh;
+  overflow: auto;
+}
+.consent div {
+  display: flex;
+  gap: 10px;
+}
+.consent button {
+  min-width: 100px;
+  min-height: 44px;
+}
+.consent button:hover {
+  border-color: var(--yellow);
+}
+.consent a {
+  white-space: nowrap;
+}
 button,
 summary,
 select {
@@ -49,11 +89,11 @@ footer a:hover,
 .shell {
   display: grid;
   grid-template-columns: 264px minmax(0, 1fr);
-  min-height: 100svh;
+  min-height: 100cqh;
 }
 .shell nav {
   background: var(--nav);
-  height: 100dvh;
+  height: 100cqh;
   position: sticky;
   top: 0;
   overflow: auto;
@@ -154,7 +194,7 @@ fieldset button:hover,
 }
 .welcome {
   justify-content: center;
-  min-height: calc(100svh - 130px);
+  min-height: calc(100cqh - 130px);
   color: var(--yellow);
 }
 .welcome h1 {
@@ -187,7 +227,7 @@ fieldset button:hover,
   color: var(--yellow);
 }
 .stage {
-  min-height: calc(100svh - 64px);
+  min-height: calc(100cqh - 64px);
   padding: 0 16px 54px;
 }
 .stage h1 {
@@ -213,7 +253,7 @@ fieldset button:hover,
 }
 .viewport {
   display: block;
-  width: min(100%, max(300px, calc(100svh - 286px)), 590px);
+  width: min(100%, max(300px, calc(100cqh - 286px)), 590px);
   aspect-ratio: 1;
   position: relative;
   overflow: hidden;
@@ -474,7 +514,10 @@ small {
   .brand {
     padding: 10px 0 6px 58px;
   }
-  body:has(.shown) {
+  body:has(.shown) .consent {
+    display: none;
+  }
+  .site:has(.shown) {
     overflow: hidden;
   }
   .welcome span {

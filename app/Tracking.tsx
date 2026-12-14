@@ -1,4 +1,5 @@
 "use client";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { useEffect, useState } from "react";
@@ -28,11 +29,11 @@ export function record(
     tag("event", event, { wheel: slug });
 }
 export default function Tracking() {
-  const [choice, set] = useState<boolean | null>(null);
+  const [choice, set] = useState<boolean | null>();
   const path = usePathname();
   useEffect(() => {
     const v = read("analytics");
-    if (typeof v === "boolean") queueMicrotask(() => set(v));
+    queueMicrotask(() => set(typeof v === "boolean" ? v : null));
   }, []);
   useEffect(() => {
     if (!choice || !id) return;
@@ -57,20 +58,26 @@ export default function Tracking() {
     tag("config", id, settings);
     tag("event", "page_view", { page_location: location.origin + path });
   }, [choice, path]);
-  if (!enabled) return null;
+  if (!enabled || choice === undefined) return null;
   function choose(v: boolean) {
     write("analytics", v);
     set(v);
     if (choice && !v) location.reload();
   }
   if (choice === null)
-    return (
-      <div className="consent">
-        Allow optional analytics to measure visits and wheel usage?{" "}
-        <Link href="/privacy">Privacy</Link>{" "}
-        <button onClick={() => choose(false)}>Decline</button>{" "}
-        <button onClick={() => choose(true)}>Allow</button>
-      </div>
+    return createPortal(
+      <aside className="consent" aria-label="Analytics preferences">
+        <p>
+          {id ? "Allow Google Analytics cookies" : "Allow optional analytics"}{" "}
+          to measure visits and wheel spins?{" "}
+          <Link href="/privacy">Privacy Policy</Link>
+        </p>
+        <div>
+          <button onClick={() => choose(true)}>Accept</button>
+          <button onClick={() => choose(false)}>Decline</button>
+        </div>
+      </aside>,
+      document.body,
     );
   return (
     <>

@@ -25,16 +25,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        {children}
-        <footer>
-          <Link href="/">© 2026 SPINCULT</Link>
-          {["About", "Contact", "Privacy", "Terms"].map((x) => (
-            <Link key={x} href={"/" + x.toLowerCase()}>
-              {x}
-            </Link>
-          ))}
-          <Tracking />
-        </footer>
+        <div className="site">
+          {children}
+          <footer>
+            <Link href="/">© 2026 SPINCULT</Link>
+            {["About", "Contact", "Privacy", "Terms"].map((x) => (
+              <Link key={x} href={"/" + x.toLowerCase()}>
+                {x}
+              </Link>
+            ))}
+            <Tracking />
+          </footer>
+        </div>
       </body>
     </html>
   );
