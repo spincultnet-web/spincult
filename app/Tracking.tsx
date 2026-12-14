@@ -36,7 +36,17 @@ export default function Tracking() {
   }, []);
   useEffect(() => {
     if (!choice || !id) return;
-    if (!window.dataLayer) {
+    const settings = {
+      send_page_view: false,
+      page_location: location.origin + path,
+      page_referrer: "",
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    };
+    // Apply defaults before the tag initializes and can emit a page view.
+    const initialize = !window.dataLayer;
+    tag("set", settings);
+    if (initialize) {
       tag("js", new Date());
       const script = document.createElement("script");
       script.async = true;
@@ -44,13 +54,7 @@ export default function Tracking() {
         "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
       document.head.append(script);
     }
-    tag("config", id, {
-      send_page_view: false,
-      page_location: location.origin + path,
-      page_referrer: "",
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-    });
+    tag("config", id, settings);
     tag("event", "page_view", { page_location: location.origin + path });
   }, [choice, path]);
   if (!enabled) return null;
