@@ -1,3 +1,6 @@
+export const maxChoices = 100;
+// A JSON escape takes up to six bytes per UTF-16 unit, then base64 adds a third.
+const maxHashLength = 4 + 4 * Math.ceil((600 + maxChoices * (48 * 6 + 32)) / 3);
 export type Entry = { label: string; color: number };
 export type Snapshot = { title: string; entries: Entry[] };
 export const palette = [
@@ -31,7 +34,7 @@ export function valid(x: unknown): x is Snapshot {
     s.title.length <= 80 &&
     Array.isArray(s.entries) &&
     s.entries.length >= 2 &&
-    s.entries.length <= 24 &&
+    s.entries.length <= maxChoices &&
     s.entries.every(
       (e) =>
         e &&
@@ -55,7 +58,7 @@ export function encode(s: Snapshot) {
   );
 }
 export function decode(hash: string): Snapshot | null {
-  if (!hash.startsWith("#v1=") || hash.length > 12000) return null;
+  if (!hash.startsWith("#v1=") || hash.length > maxHashLength) return null;
   try {
     const str = atob(hash.slice(4).replaceAll("-", "+").replaceAll("_", "/"));
     const data = JSON.parse(

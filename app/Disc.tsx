@@ -59,6 +59,48 @@ function Label({ label, n, kind }: { label: string; n: number; kind: string }) {
     </text>
   );
 }
+// Keep the outer number upright at the pointer. The name runs inward
+// through the wider part of the wedge, with a matching key for long names.
+function NumberedLabel({
+  entry,
+  index,
+  count,
+}: {
+  entry: Entry;
+  index: number;
+  count: number;
+}) {
+  const chars = Array.from(entry.label);
+  const name =
+    chars.length > 12 ? chars.slice(0, 11).join("") + "…" : entry.label;
+  const size = Math.min(10, 560 / count, 70 / Math.min(12, chars.length));
+  const numberSize = Math.min(11, 780 / count);
+  const numberScale = Math.min(
+    1,
+    1400 / (count * numberSize * String(index + 1).length),
+  );
+  return (
+    <g fontWeight="bold" textAnchor="middle">
+      <title>{entry.label}</title>
+      <text
+        y="-180"
+        fontSize={numberSize}
+        transform={`scale(${numberScale} 1)`}
+      >
+        {index + 1}
+      </text>
+      <text
+        transform="translate(0 -138) rotate(90)"
+        y={size * 0.34}
+        fontSize={size}
+        direction="ltr"
+      >
+        {name}
+      </text>
+    </g>
+  );
+}
+
 export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
   if (kind === "dice-roller") return <Die items={items} />;
   if (kind === "magic-8-ball") return <Magic items={items} />;
@@ -91,7 +133,11 @@ export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
               {style && (
                 <SectorArt kind={kind} label={label} offset={i * step} />
               )}
-              <Label label={label} n={n} kind={kind} />
+              {kind === "custom-wheel" && n > 24 ? (
+                <NumberedLabel entry={items[i]} index={i} count={n} />
+              ) : (
+                <Label label={label} n={n} kind={kind} />
+              )}
             </g>
           </g>
         );

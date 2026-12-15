@@ -26,9 +26,12 @@ for (const width of [360, 1280]) {
       await expect(page.locator("h1")).toContainText(tool.name);
       await expect(page).toHaveTitle(tool.pageTitle + " | SPINCULT");
       await expect(page.locator('meta[name="description"]')).toHaveAttribute(
-        "content", tool.description,
+        "content",
+        tool.description,
       );
-      await expect(page.locator(".guide h2").first()).toHaveText(tool.guideHeading);
+      await expect(page.locator(".guide h2").first()).toHaveText(
+        tool.guideHeading,
+      );
       if (width < 780) await expect(page.locator("nav")).toBeHidden();
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
@@ -276,4 +279,40 @@ test("Activity Wheel keeps the old link and favorite", async ({ page }) => {
     "STRETCHING",
     "RESTDAY",
   ]);
+});
+
+test("100 choices on mobile, saved and shared", async ({ page, context }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/app/custom-wheel");
+  const names = Array.from(
+    { length: 100 },
+    (_, i) => "Účastník číslo " + (i + 1) + " 🍀",
+  );
+  const input = page.locator("textarea");
+  await input.fill([...names, "Extra"].join("\n"));
+  await expect(page.locator(".primary")).toBeDisabled();
+  await input.fill(names.join("\n"));
+  await page.locator(".primary").click();
+  await expect(page.locator(".disc path")).toHaveCount(100);
+  await page.getByText("Save", { exact: true }).click();
+  await page.reload();
+  await page.locator("select").selectOption({ index: 1 });
+  await page.locator(".choiceKey summary").click();
+  await expect(page.locator(".choiceKey bdi")).toHaveText(names);
+  await page.getByText("SHARE WHEEL").click();
+  await expect(page.getByRole("status")).toContainText("Link copied");
+  const url = await page.evaluate(() => navigator.clipboard.readText());
+  await page.goto("/");
+  await page.goto(url);
+  await expect(page.locator(".choiceKey bdi")).toHaveText(names);
+  await page.getByLabel("Allow removal").check();
+  await page.locator(".primary").click();
+  await page.getByText("REMOVE", { exact: true }).click();
+  await expect(page.locator(".disc path")).toHaveCount(99);
+  await page.getByText("RESET", { exact: true }).click();
+  await expect(page.locator(".disc path")).toHaveCount(100);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    360,
+  );
 });

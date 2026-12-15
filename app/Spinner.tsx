@@ -135,6 +135,7 @@ export function Spinner({
     document.addEventListener("keydown", handle);
     return () => document.removeEventListener("keydown", handle);
   });
+  const numbered = kind === "custom-wheel" && items.length > 24;
   const dense =
     kind === "custom-wheel" &&
     (items.length > 15 || items.some((e) => e.label.length > 20));
@@ -149,7 +150,14 @@ export function Spinner({
               <button
                 type="button"
                 className={
-                  "viewport " + (roulette ? "arc" : dense ? "dense" : "")
+                  "viewport " +
+                  (roulette
+                    ? "arc"
+                    : numbered
+                      ? "dense numbered"
+                      : dense
+                        ? "dense"
+                        : "")
                 }
                 disabled={busy[i]}
                 aria-label={"Tap to " + action.toLowerCase()}
@@ -158,6 +166,9 @@ export function Spinner({
                 <div
                   className="disc"
                   style={{
+                    ...(numbered && {
+                      width: `max(135%, 760px, ${items.length * 12}px)`,
+                    }),
                     transform: "rotate(" + (360 - 180 / group.length) + "deg)",
                   }}
                   ref={(el) => {

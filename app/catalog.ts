@@ -219,8 +219,8 @@ export const tools: Tool[] = [
     pageTitle: "Custom Wheel – Make Your Own Random Picker",
     guideHeading: "How to make a custom wheel",
     description:
-      "Make a custom wheel with 2 to 24 choices. Paste a list of names or ideas, shuffle the entries, save the wheel on your device or share a link.",
-    how: "Enter one choice per line or paste a spreadsheet column. Check the preview, give your wheel a title and spin.",
+      "Make a custom wheel with 2 to 100 choices. Paste a list of names or ideas, shuffle the entries, save the wheel on your device or share a link.",
+    how: "Enter one choice per line or paste a spreadsheet column. Give your wheel a title and select Create Wheel. Above 24 choices, match the number under the pointer to the full name in the list below.",
     use: "Choosing a book for your club? Add one title per person and share the finished wheel before the meeting. Each entry gets an equal slice.",
     question: "What does a shared link contain?",
     answer:

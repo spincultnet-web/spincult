@@ -10,7 +10,7 @@ Generate collapsible nonempty groups from the catalogue. Highlight selection, sc
 
 ## Interaction
 Only the pointer indicates a result. No text readout or popup. Equal sectors, independent spins, protect against repeated input. Keep separate dice controls. Trial wheel taps, Space outside controls and Roll Both. Optional remembered sound, boundary ticks tied to rotation, soft stop tone, no music. Respect reduced motion.
-Custom wheels support a title, 2–24 entries, paste, edit, shuffle, automatic colors, multiple local saves and shareable snapshots including order and colors. Offer native mobile sharing and clipboard fallback. Recipients can play, edit and save. No database.
+Custom wheels support a title, 2–100 entries, paste, edit, shuffle, automatic colors, multiple local saves and shareable snapshots including order and colors. Above 24 choices, number the slices and provide a collapsible key with full names. Offer native mobile sharing and clipboard fallback. Recipients can play, edit and save. No database.
 Offer optional manual removal for Food and Custom only, initially off. Allow removal only after stopping and only above two entries. Redistribute equally and reset to the original set.
 
 ## Discovery and operations

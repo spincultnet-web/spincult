@@ -8,6 +8,8 @@ import {
   valid,
   entries,
   parseInput,
+  maxChoices,
+  palette,
   type Snapshot,
 } from "./model";
 import { Spinner } from "./Spinner";
@@ -28,8 +30,8 @@ export function Custom({ sound }: { sound: boolean }) {
   const [revision, bump] = useState(0);
   const labels = parseInput(input);
   const error =
-    labels.length < 2 || labels.length > 24
-      ? "Enter 2 to 24 choices."
+    labels.length < 2 || labels.length > maxChoices
+      ? `Enter 2 to ${maxChoices} choices.`
       : labels.some((x) => x.length > 48)
         ? "Keep each choice within 48 characters."
         : "";
@@ -123,7 +125,7 @@ export function Custom({ sound }: { sound: boolean }) {
             />
           </label>
           <label>
-            Choices · {labels.length} / 24
+            Choices · {labels.length} / {maxChoices}
             <textarea
               rows={6}
               value={input}
@@ -177,6 +179,21 @@ export function Custom({ sound }: { sound: boolean }) {
                 : undefined
             }
           />
+          {items.length > 24 && (
+            <details className="choiceKey">
+              <summary>All {items.length} choices</summary>
+              <ol>
+                {items.map(({ label, color }, index) => (
+                  <li key={index}>
+                    <span style={{ backgroundColor: palette[color] }}>
+                      {index + 1}
+                    </span>
+                    <bdi>{label}</bdi>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
           <fieldset className="actions" disabled={busy}>
             <button
               onClick={() => {

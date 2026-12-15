@@ -8,11 +8,12 @@ import {
   decode,
   shuffle,
   parseInput,
+  valid,
 } from "../app/model.ts";
 import { tools } from "../app/catalog.ts";
 test("every slice lands at noon, including repeated spins and changes of size", () => {
   let start = 0;
-  for (let n = 2; n <= 37; n++)
+  for (let n = 2; n <= 100; n++)
     for (let i = 0; i < n; i++) {
       const end = landing(start, n, i);
       assert.equal(underPointer(end, n), i);
@@ -32,7 +33,7 @@ test("links preserve unicode, order and colors and reject invalid data", () => {
     "",
     "#v1=@",
     encode({ ...s, entries: [] }),
-    encode({ ...s, entries: entries(Array(25).fill("a")) }),
+    encode({ ...s, entries: entries(Array(101).fill("a")) }),
   ])
     assert.equal(decode(hash), null);
 });
@@ -46,4 +47,20 @@ test("catalog and single zero", () => {
     Array.from({ length: 37 }, (_, i) => i),
   );
   assert.equal(tools.find((t) => t.slug === "magic-8-ball").items.length, 14);
+});
+test("custom wheels with 2–100 entries round-trip through storage and links", () => {
+  for (const n of [1, 2, 24, 25, 99, 100, 101]) {
+    const data = {
+      title: "Žluťoučký kůň",
+      entries: entries(Array.from({ length: n }, (_, i) => "Hráč " + (i + 1))),
+    };
+    const accepted = n >= 2 && n <= 100;
+    assert.equal(valid(JSON.parse(JSON.stringify(data))), accepted);
+    assert.deepEqual(decode(encode(data)), accepted ? data : null);
+  }
+  for (const label of ["🍀".repeat(24), "漢".repeat(48), "\u0001".repeat(48)]) {
+    const data = { title: label, entries: entries(Array(100).fill(label)) };
+    assert.deepEqual(decode(encode(data)), data);
+  }
+  assert.equal(decode("#v1=" + "a".repeat(50000)), null);
 });

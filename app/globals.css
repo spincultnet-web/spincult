@@ -283,6 +283,47 @@ fieldset button:hover,
   left: -17.5%;
   top: 0;
 }
+.viewport.dense.numbered {
+  height: clamp(310px, 42cqh, 390px);
+  aspect-ratio: auto;
+  mask-image: linear-gradient(black 88%, transparent);
+}
+.viewport.numbered .disc {
+  left: 50%;
+  translate: -50% 0;
+}
+.choiceKey {
+  width: min(100%, 480px);
+  margin-top: 16px;
+  background: var(--nav);
+  border-radius: 12px;
+  text-align: left;
+}
+.choiceKey summary {
+  padding: 12px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.choiceKey ol {
+  max-height: 36svh;
+  overflow: auto;
+  padding: 0 16px 8px;
+}
+.choiceKey li {
+  border-top: 1px solid #273143;
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.choiceKey span {
+  flex: 0 0 40px;
+  border-radius: 6px;
+  color: #08090b;
+  text-align: center;
+  font-weight: bold;
+}
 .viewport:has(.eight) {
   box-shadow:
     0 0 10px 1px #999bff7a,
