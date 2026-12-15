@@ -24,6 +24,11 @@ for (const width of [360, 1280]) {
         .last()
         .click();
       await expect(page.locator("h1")).toContainText(tool.name);
+      await expect(page).toHaveTitle(tool.pageTitle + " | SPINCULT");
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+        "content", tool.description,
+      );
+      await expect(page.locator(".guide h2").first()).toHaveText(tool.guideHeading);
       if (width < 780) await expect(page.locator("nav")).toBeHidden();
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),

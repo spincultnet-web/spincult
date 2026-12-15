@@ -13,7 +13,7 @@ async function resolve({ params }: Props) {
 export async function generateMetadata(props: Props) {
   const tool = await resolve(props);
   return {
-    title: tool.name,
+    title: tool.pageTitle,
     description: tool.description,
     alternates: { canonical: "/app/" + tool.slug },
   };
@@ -31,10 +31,9 @@ export default async function Page(props: Props) {
       </section>
       <article className="guide">
         <p>{tool.description}</p>
-        <h2>How to play</h2>
+        <h2>{tool.guideHeading}</h2>
         <p>
-          {tool.how} Tap the wheel or its button. With focus outside the
-          controls, press Space to spin.
+          {tool.how} You can also press Space when the focus is outside the controls.
         </p>
         <h2>When to use it</h2>
         <p>{tool.use}</p>

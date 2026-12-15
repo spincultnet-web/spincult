@@ -1,6 +1,8 @@
 export type Tool = {
   slug: string;
   name: string;
+  pageTitle: string;
+  guideHeading: string;
   icon: string;
   category: string;
   items: string[];
@@ -22,10 +24,12 @@ export const tools: Tool[] = [
     icon: "⚖️",
     category: decisions,
     items: list("YES|NO|YES|NO|YES|NO|YES|NO"),
+    pageTitle: "Yes No Wheel – Free Online Decision Spinner",
+    guideHeading: "How to spin the Yes No Wheel",
     description:
-      "Get a quick yes or no from eight alternating red and green sections.",
-    how: "Ask a question with two possible answers and spin. Read the word beneath the yellow pointer.",
-    use: "Should you try a different lunch spot or keep your usual order?",
+      "Spin the Yes No Wheel for a quick answer. Yes and no each have a 50% chance, and you can spin as often as you like without signing up.",
+    how: "Ask a question you can answer with yes or no. Spin once and read the answer under the yellow arrow.",
+    use: "Should we try the new lunch spot? Agree that yes means trying it and no means heading back to your usual place.",
     question: "Is either answer more likely?",
     answer:
       "Four sections say yes and four say no. Each answer has a 50% chance.",
@@ -36,9 +40,12 @@ export const tools: Tool[] = [
     icon: "🪙",
     category: decisions,
     items: ["HEADS", "TAILS"],
-    description: "Flip a virtual coin using a two-sided gold wheel.",
-    how: "Assign one choice to heads and one to tails before spinning.",
-    use: "Decide who serves first or who picks the next song.",
+    pageTitle: "Coin Flip – Heads or Tails Online",
+    guideHeading: "How to flip a coin online",
+    description:
+      "Flip a virtual coin for a random heads or tails result. Use a single toss to pick who goes first, or play best of three with a friend.",
+    how: "Choose heads or tails before you tap the gold coin. When it stops, check which side faces up.",
+    use: "Playing a quick game of tennis? Let the winner of the toss choose who serves first.",
     question: "Can I get heads twice in a row?",
     answer: "Yes. Each new flip has equal odds, regardless of earlier flips.",
   },
@@ -51,9 +58,12 @@ export const tools: Tool[] = [
       "PIZZA|BURGER|KEBAB|SUSHI|PASTA|STEAK|SALAD|TACOS|HOT DOG|CHICKEN|RAMEN|BBQ",
     ),
     removable: true,
-    description: "Pick a meal from twelve ideas, from tacos to ramen.",
-    how: "Spin once for a suggestion. Turn on removal to take a dish out of the rotation after a spin.",
-    use: "Plan a few different dinners with friends. Check ingredients and dietary needs yourself.",
+    pageTitle: "Food Wheel – What Should I Eat?",
+    guideHeading: "How to pick dinner with the Food Wheel",
+    description:
+      "Spin the Food Wheel to pick from 12 meal ideas, including sushi, pizza and ramen. Remove a dish after a spin to try something different tomorrow.",
+    how: "Spin for a meal. To avoid repeats, turn on Allow removal and choose Remove after the wheel stops. Reset brings the full menu back.",
+    use: "Planning three dinners? Write down each pick and remove it before the next spin. Check that the dishes suit everyone’s dietary needs.",
     question: "Can I use my own menu?",
     answer: "Open Custom Wheel and paste one dish per line.",
   },
@@ -65,9 +75,12 @@ export const tools: Tool[] = [
     items: list(
       "COMEDY|ACTION|DRAMA|HORROR|SCI-FI|ROMANCE|THRILLER|FANTASY|MYSTERY|WESTERN|ANIMATION|MUSICAL",
     ),
-    description: "Pick a genre for movie night with one spin.",
-    how: "Spin for a genre, then let someone else choose a title in that genre.",
-    use: "Break a tie when everyone has a different film in mind.",
+    pageTitle: "Movie Wheel – What Should I Watch?",
+    guideHeading: "How to pick a movie genre",
+    description:
+      "Spin the Movie Wheel to pick one of 12 genres for movie night. Will it be a comedy, a thriller or a musical? You choose the film.",
+    how: "Spin to pick a genre. Give everyone a minute to suggest one film that fits it.",
+    use: "For a double feature, take turns choosing a film. Spin again for the second genre and see how well the two movies go together.",
     question: "Can we choose between specific films?",
     answer: "Yes. Paste your shortlist into Custom Wheel.",
   },
@@ -79,9 +92,12 @@ export const tools: Tool[] = [
     items: list(
       "DISHES|VACUUM|DUST|LAUNDRY|MOP|TAKE A BREAK|TIDY UP|RECYCLING|WATER PLANTS|MAKE BED|TRASH|WIPE TABLE",
     ),
-    description: "Choose a household task with a chance of a lucky break.",
-    how: "Take turns spinning. Do the task beneath the pointer or enjoy the break if you land on it.",
-    use: "Make a shared cleanup a little more playful.",
+    pageTitle: "Chore Wheel – Random Household Task Picker",
+    guideHeading: "How to use the Chore Wheel",
+    description:
+      "Spin the Chore Wheel to pick a household task. Eleven chores and one Take a Break spot give everyone a chance to sit out a round.",
+    how: "Take turns spinning. Do the task under the arrow. If you land on Take a Break, sit out this round.",
+    use: "Set a ten-minute timer for a shared cleanup. If a task is already done, spin again.",
     question: "How often can I land on Take a Break?",
     answer: "It has one of twelve equal spots. Good luck!",
   },
@@ -93,10 +109,12 @@ export const tools: Tool[] = [
     items: list(
       "0|32|15|19|4|21|2|25|17|34|6|27|13|36|11|30|8|23|10|5|24|16|33|1|20|14|31|9|22|18|29|7|28|12|35|3|26",
     ),
+    pageTitle: "European Roulette Wheel – Free Online Spinner",
+    guideHeading: "How to spin the European Roulette Wheel",
     description:
-      "Explore the European single-zero wheel with 37 numbered sections.",
+      "Pick a number from 0 to 36 and spin a European roulette wheel with a single green zero. See where the pointer lands. No bets or prizes.",
     how: "Spin and follow the top arc until one number settles under the pointer.",
-    use: "Try predicting a color or exploring probability with friends. No bets or prizes.",
+    use: "Try the three-second challenge. Everyone has three seconds to call a number before the spin. For an easier round, guess red or black and agree what happens on green.",
     question: "Why is there no double zero?",
     extraFaq: [
       {
@@ -114,10 +132,12 @@ export const tools: Tool[] = [
     icon: "🎲",
     category: games,
     items: list("2|1|4|3|5|6"),
+    pageTitle: "Dice Roller – Roll Two Dice Online",
+    guideHeading: "How to roll one or two dice",
     description:
-      "Roll two independent six-sided dice on black and white wheels.",
-    how: "Roll each die separately or use Roll Both. Count the dots under the two arrows.",
-    use: "Keep a board game going when the dice have disappeared.",
+      "Roll two six-sided dice online with two independent spinning wheels. Roll both at once or keep one result and roll the other die again.",
+    how: "Choose Roll Both or tap a single wheel. Read the dots under each arrow just as you would on a pair of dice.",
+    use: "Missing the dice from a board game? Add the two results for your move. For a game that needs only one die, use the left wheel.",
     question: "Can I keep one die and reroll the other?",
     answer:
       "Yes. Use the individual button beneath the die you want to change.",
@@ -130,10 +150,12 @@ export const tools: Tool[] = [
     items: list(
       "YES|ABSOLUTELY|WITHOUT A DOUBT|GO FOR IT|CERTAINLY|SIGNS POINT TO YES|MOST LIKELY|MAYBE|ASK AGAIN|TRY LATER|NO|VERY DOUBTFUL|DON'T COUNT ON IT|MY SOURCES SAY NO",
     ),
+    pageTitle: "Magic 8 Ball – Ask a Question Online",
+    guideHeading: "How to ask the Magic 8 Ball",
     description:
-      "Ask a playful question and let one of fourteen answers come to rest at the top.",
-    how: "Think of a yes-or-no question, spin and read the phrase by the arrow.",
-    use: "Try predicting what your friends will order for dinner.",
+      "Ask the Magic 8 Ball a yes or no question and spin for one of 14 random answers. You might get a firm yes or a mysterious “Ask again.”",
+    how: "Think of a question without typing it in. Spin the wheel and read the phrase that stops under the arrow.",
+    use: "Before movie night, ask whether anyone will guess the ending. Check the prediction when the credits roll.",
     question: "Does the wheel know my question?",
     answer:
       "No. You keep the question to yourself. The wheel chooses randomly.",
@@ -144,9 +166,12 @@ export const tools: Tool[] = [
     icon: "🥳",
     category: games,
     items: list("TRUTH|DARE|TRUTH|DARE|TRUTH|DARE|TRUTH|DARE"),
-    description: "Let the wheel pick truth or dare on each turn.",
-    how: "Agree on boundaries, spin and let the group suggest a question or a challenge. Anyone can pass.",
-    use: "Start with a favorite childhood memory or a ten-second dance.",
+    pageTitle: "Truth or Dare Wheel – Free Party Game",
+    guideHeading: "How to play Truth or Dare",
+    description:
+      "Spin the Truth or Dare Wheel to choose between a question and a challenge. Your friends supply the prompts, and anyone can pass.",
+    how: "Agree on boundaries before you start. Take turns spinning and let the group suggest a question or a dare that fits the result.",
+    use: "Try a music round. For truth, name a song you secretly love. For dare, hum a chorus until someone guesses the song.",
     question: "Who comes up with the prompts?",
     answer: "Your group does. The wheel chooses only between truth and dare.",
   },
@@ -158,9 +183,12 @@ export const tools: Tool[] = [
     items: list(
       "ARIES|TAURUS|GEMINI|CANCER|LEO|VIRGO|LIBRA|SCORPIO|SAGITTARIUS|CAPRICORN|AQUARIUS|PISCES",
     ),
-    description: "Draw one of the twelve zodiac signs for fun.",
-    how: "Spin to select a sign. Read it at the top of the wheel.",
-    use: "Choose a theme for a drawing or invent a fictional character.",
+    pageTitle: "Zodiac Wheel – Random Zodiac Sign Picker",
+    guideHeading: "How to pick a random zodiac sign",
+    description:
+      "Spin the Zodiac Wheel to draw one of the 12 star signs at random, from Aries to Pisces. Try it for a drawing game or a character idea.",
+    how: "Spin and read the sign next to the arrow. Each of the twelve symbols has its own section.",
+    use: "For a drawing challenge, give everyone the same sign and five minutes to sketch it. Compare your versions of Leo or Aquarius.",
     question: "Do I need my birth date?",
     answer: "No. Each sign has an equal chance on every spin.",
   },
@@ -172,10 +200,12 @@ export const tools: Tool[] = [
     items: list(
       "WALKING|RUNNING|CYCLING|SWIMMING|STRENGTH|YOGA|STRETCHING|REST DAY",
     ),
+    pageTitle: "Activity Wheel – Random Workout Picker",
+    guideHeading: "How to choose an activity for today",
     description:
-      "Pick today’s activity from seven options, from walking and cycling to yoga and strength training. The eighth spot is a rest day.",
+      "Spin the Activity Wheel for a workout idea or a rest day. The eight options include walking, cycling, swimming, yoga and strength training.",
     how: "Spin for an idea. Choose a pace and duration that suit you and skip unsuitable activities.",
-    use: "Use it when you’re torn between a bike ride, a swim and a quiet day off.",
+    use: "Have a free half hour and no plan? Let the wheel suggest a way to spend it, from a short walk to a stretch at home.",
     question: "Can I choose my own activities?",
     answer: "Yes. Add your favorite activities to Custom Wheel, one per line.",
   },
@@ -186,9 +216,12 @@ export const tools: Tool[] = [
     category: "Custom Wheels",
     items: [],
     removable: true,
-    description: "Create, save and share a wheel with 2 to 24 choices.",
-    how: "Enter one option per line or paste a spreadsheet column. Preview the wheel, then spin.",
-    use: "Pick your next trip, draw names or choose a book. Each entry gets an equal section.",
+    pageTitle: "Custom Wheel – Make Your Own Random Picker",
+    guideHeading: "How to make a custom wheel",
+    description:
+      "Make a custom wheel with 2 to 24 choices. Paste a list of names or ideas, shuffle the entries, save the wheel on your device or share a link.",
+    how: "Enter one choice per line or paste a spreadsheet column. Check the preview, give your wheel a title and spin.",
+    use: "Choosing a book for your club? Add one title per person and share the finished wheel before the meeting. Each entry gets an equal slice.",
     question: "What does a shared link contain?",
     answer:
       "The title, options, colors and order at the time you share. Anyone with the link can see them. Later edits stay on your device.",

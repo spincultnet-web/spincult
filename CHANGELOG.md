@@ -1,5 +1,6 @@
 # Changes
 ## Unreleased
+- Give all twelve tools individual search titles, descriptions, guide headings and examples. Keep compact wheel labels and canonical URLs.
 - Show an optional bottom analytics bar with equal Accept and Decline controls, preserving saved preferences and reserving space for the wheel.
 - Set GA4 page and privacy defaults before initialization to prevent a duplicate first view. Keep analytics opt-in.
 - Added “Why no ball?” to the roulette FAQ after the double-zero question and restored the original play instructions.
