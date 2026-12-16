@@ -33,7 +33,8 @@ export default async function Page(props: Props) {
         <p>{tool.description}</p>
         <h2>{tool.guideHeading}</h2>
         <p>
-          {tool.how} You can also press Space when the focus is outside the controls.
+          {tool.how} You can also press Space when the focus is outside the
+          controls.
         </p>
         <h2>When to use it</h2>
         <p>{tool.use}</p>
@@ -41,6 +42,15 @@ export default async function Page(props: Props) {
         <details>
           <summary>{tool.question}</summary>
           <p>{tool.answer}</p>
+          {tool.slug === "country-wheel" && (
+            <p>
+              Adapted from{" "}
+              <a href="https://github.com/mledoze/countries">World Countries</a>
+              . <a href="/countries.json">Download the data</a> under the{" "}
+              <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>.
+              Flags by <a href="/flag-license.txt">flag-icons</a>.
+            </p>
+          )}
         </details>
         {tool.extraFaq?.map(({ question, answer }) => (
           <details key={question}>

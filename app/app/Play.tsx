@@ -1,4 +1,5 @@
 "use client";
+import { Country } from "../Country";
 import { Duel } from "../Duel";
 import { useContext, useState } from "react";
 import { Sound } from "./Shell";
@@ -10,6 +11,7 @@ export default function Play({ tool }: { tool: Tool }) {
   const sound = useContext(Sound);
   const [original] = useState(() => entries(tool.items));
   const [items, setItems] = useState(original);
+  if (tool.slug === "country-wheel") return <Country sound={sound} />;
   if (tool.slug === "rock-paper-scissors")
     return <Duel sound={sound} moves={tool.items} />;
   if (tool.slug === "custom-wheel") return <Custom sound={sound} />;

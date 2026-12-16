@@ -332,3 +332,14 @@ test("duel scores only completed rounds, resets and centers both hands", async (
   await page.getByText("Scissors",{exact:true}).click();
   await expect(page.locator(".duel b")).toHaveText(["0","1"]);
 });
+test("Country Wheel picks a flag and capital",async({page})=>{
+ await page.goto("/app/country-wheel");
+ await page.evaluate(()=>{Math.random=()=>0});
+ await page.locator(".atlas .primary").click();
+ await expect(page.locator(".destination")).toContainText("Afghanistan");
+ await expect(page.locator(".destination")).toContainText("Kabul");
+ await page.evaluate(()=>{Math.random=()=>0.99999});
+ await page.locator(".atlas .viewport").click();
+ await expect(page.locator(".destination")).toContainText("Zimbabwe");
+ await expect(page.locator(".destination")).toContainText("Harare");
+});

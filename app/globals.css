@@ -699,3 +699,46 @@ small {
     display: none;
   }
 }
+.atlas .viewport {
+  width: min(100%, 850px);
+  height: clamp(280px, 40cqh, 362px);
+  aspect-ratio: auto;
+  border-radius: 4px;
+  mask-image: linear-gradient(black 88%, transparent);
+}
+.atlas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.atlas .primary {
+  margin-top: 10px;
+}
+.destination {
+  width: min(100%, 560px);
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: #c5d3e8;
+  font-size: clamp(16px, 2vw, 20px);
+}
+.destination > div {
+  text-align: left;
+}
+.destination strong {
+  display: block;
+  line-height: 1.15;
+  font-size: clamp(22px, 3vw, 32px);
+  color: var(--yellow);
+  margin-bottom: 5px;
+}
+.destination .flag {
+  flex: 0 0 clamp(80px, 20vw, 132px);
+  aspect-ratio: 4/3;
+  background: url("/country-flags.webp") no-repeat;
+  background-size: 1500% 1300%;
+  box-shadow: 0 0 0 1px #fff5;
+  border-radius: 4px;
+}
