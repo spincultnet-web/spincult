@@ -619,3 +619,83 @@ small {
     height: 600px;
   }
 }
+.duel .twins {
+  width: min(100%, max(460px, calc(200cqh - 860px)), 870px);
+  position: relative;
+}
+.duel .twins:after {
+  content: "VS";
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%) skew(-10deg);
+  color: var(--yellow);
+  background: black;
+  padding: 0.25em;
+  font-weight: 1000;
+  font-size: clamp(16px, 2.2vw, 30px);
+  border-radius: 50%;
+}
+.duel .unit {
+  min-width: 0;
+}
+.duel .viewport {
+  width: 100%;
+  padding: 0;
+}
+.duel .disc {
+  position: absolute;
+  inset: 0;
+}
+.duel strong {
+  font-size: clamp(18px, 2vw, 24px);
+  margin: 6px 0;
+  color: #7dcaff;
+}
+.duel .unit:last-child strong {
+  color: #ff8686;
+}
+.duel b {
+  color: white;
+  font-size: 1.3em;
+  margin-left: 0.2em;
+}
+.duel small {
+  letter-spacing: 0.2em;
+}
+.duel [role="status"] {
+  font-size: clamp(18px, 2.5vw, 25px);
+  font-weight: bold;
+  margin: 16px 0;
+}
+.gestures {
+  display: flex;
+  gap: 8px;
+}
+.gestures button {
+  background: #152134;
+  border: 1px solid #33425a;
+  border-radius: 14px;
+  padding: 8px;
+  width: clamp(80px, 22vw, 115px);
+  font-weight: bold;
+}
+.gestures svg {
+  width: 38px;
+  margin: auto;
+}
+.gestures button:hover:not(:disabled) {
+  border-color: var(--yellow);
+}
+.duel .restart {
+  color: var(--muted);
+  padding: 12px;
+}
+.stage:has(.duel) h1 {
+  font-size: clamp(19px, 4vw, 44px);
+}
+@media (max-width: 520px) {
+  .stage:has(.duel) h1 span {
+    display: none;
+  }
+}

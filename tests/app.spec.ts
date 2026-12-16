@@ -9,7 +9,7 @@ for (const width of [360, 1280]) {
     await expect(page).toHaveURL("/");
     await expect(page.locator(".welcome h1")).toHaveText("SPINCULT");
     await expect(page.getByText("START NOW")).toHaveCount(0);
-    await expect(page.locator("nav .row")).toHaveCount(12);
+    await expect(page.locator("nav .row")).toHaveCount(tools.length);
     await expect(page.locator("nav")).toBeVisible();
     await expect(page.locator(".viewport")).toHaveCount(0);
     await page.locator(".row button").first().click();
@@ -315,4 +315,20 @@ test("100 choices on mobile, saved and shared", async ({ page, context }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     360,
   );
+});
+test("duel scores only completed rounds, resets and centers both hands", async ({page})=>{
+  await page.goto("/app/rock-paper-scissors");
+  await page.evaluate(()=>{Math.random=()=>0.1});
+  await page.getByRole("button",{name:"Rock",exact:true}).click();
+  await expect(page.locator(".duel [role=status]")).toContainText("Tie");
+  for(let n=1;n<=3;n++){
+    await page.getByRole("button",{name:"Paper",exact:true}).click();
+    await expect(page.locator(".duel b")).toHaveText([String(n),"0"]);
+  }
+  await expect(page.locator(".duel .disc").first()).toHaveCSS("transform","matrix(-1, 0, 0, -1, 0, 0)");
+  await expect(page.locator(".duel .disc").last()).toHaveCSS("transform",/matrix\(0.5, -0.866025,/);
+  await page.getByText("PLAY AGAIN").click();
+  await expect(page.locator(".duel b")).toHaveText(["0","0"]);
+  await page.getByText("Scissors",{exact:true}).click();
+  await expect(page.locator(".duel b")).toHaveText(["0","1"]);
 });
