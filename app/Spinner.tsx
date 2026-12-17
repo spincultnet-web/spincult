@@ -55,7 +55,7 @@ export function Spinner({
     const end = landing(start, count, Math.floor(Math.random() * count));
     const duration = matchMedia("(prefers-reduced-motion: reduce)").matches
       ? 0
-      : roulette || magic || kind === "food-wheel"
+      : kind === "money-wheel" ? 5050 : roulette || magic || kind === "food-wheel"
         ? 4000
         : 3000;
     setBusy((prev) => prev.map((state, j) => i === j || state));
@@ -141,6 +141,7 @@ export function Spinner({
     (items.length > 15 || items.some((e) => e.label.length > 20));
   return (
     <div className="game">
+      {kind === "money-wheel" && <small>Just for fun • USD • No real money or prizes</small>}
       <div className={dice ? "twins" : "single"}>
         {groups.map((group, i) => {
           const action = dice ? "ROLL DIE " + (i + 1) : "SPIN";

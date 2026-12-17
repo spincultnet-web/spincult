@@ -16,3 +16,5 @@
 Steps 1–10 implemented. Local build, lint, three unit tests and nine Chromium tests passed. Desktop and mobile viewport checks include all twelve routes. Audio scheduling was verified programmatically. Preview only for step 11.
 
 Before launch, review information pages, check sound and native sharing on physical devices, and verify any configured analytics and Search Console. No live trackers or ads enabled by this change. Step 12 remains pending explicit approval.
+
+- Money Wheel in Games & Fun. Checked mobile and desktop navigation and all 24 stops.

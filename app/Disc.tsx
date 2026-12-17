@@ -1,3 +1,4 @@
+import { Money } from "./Money";
 import { Die } from "./Die";
 import { Magic } from "./Magic";
 import { Roulette } from "./Roulette";
@@ -102,6 +103,7 @@ function NumberedLabel({
 }
 
 export function Disc({ kind, items }: { kind: string; items: Entry[] }) {
+  if (kind === "money-wheel") return <Money items={items} />;
   if (kind === "dice-roller") return <Die items={items} />;
   if (kind === "magic-8-ball") return <Magic items={items} />;
   if (kind === "roulette-wheel") return <Roulette items={items} />;

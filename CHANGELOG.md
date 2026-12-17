@@ -1,5 +1,6 @@
 # Changes
 ## Unreleased
+- Add Money Wheel to Games & Fun with 24 equally likely fictional amounts and four gold million-dollar slices.
 - Support up to 100 Custom Wheel choices in the editor, saves and v1 links. Number large wheels and include a full choice list.
 - Give all twelve tools individual search titles, descriptions, guide headings and examples. Keep compact wheel labels and canonical URLs.
 - Show an optional bottom analytics bar with equal Accept and Decline controls, preserving saved preferences and reserving space for the wheel.
