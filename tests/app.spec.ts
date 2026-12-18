@@ -343,3 +343,32 @@ test("Country Wheel picks a flag and capital",async({page})=>{
  await expect(page.locator(".destination")).toContainText("Zimbabwe");
  await expect(page.locator(".destination")).toContainText("Harare");
 });
+
+test("Zombie wheel centers each time and rotates its endings across reloads", async ({page})=>{
+ await page.addInitScript(()=>{
+  const original=window.setTimeout.bind(window);
+  window.setTimeout=((fn:TimerHandler,ms?:number,...args:unknown[])=>original(fn,ms===390||ms===1450?1:ms,...args)) as typeof window.setTimeout;
+ });
+ await page.goto('/app/zombie-survival-wheel');
+ const seen=Array.from({length:24},()=>new Set<string>());
+ for(let round=0;round<3;round++){
+  if(round)await page.reload();
+  await page.waitForFunction(()=>!!document.querySelector<HTMLButtonElement>('#spin')?.onclick);
+  for(let i=0;i<24;i++){
+   await page.evaluate(i=>{
+    Object.defineProperty(crypto,'getRandomValues',{configurable:true,value:()=>[i]});
+    document.querySelector<HTMLButtonElement>('#spin')!.click();
+   },i);
+   await page.waitForFunction(()=>!document.querySelector<HTMLButtonElement>('#spin')!.disabled);
+   const result=await page.evaluate(()=>({
+    angle:parseFloat(document.querySelector<HTMLElement>('#face')!.style.transform.slice(7)),
+    joke:document.querySelector('#line')!.textContent!,
+    dead:document.querySelector('.outbreak')!.classList.contains('dead')
+   }));
+   expect((result.angle+i*15)%360).toBe(0);
+   expect(result.dead).toBe(i===12);
+   seen[i].add(result.joke);
+  }
+ }
+ expect(new Set(seen.flatMap(group=>[...group])).size).toBe(72);
+});

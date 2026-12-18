@@ -38,7 +38,7 @@ test("links preserve unicode, order and colors and reject invalid data", () => {
     assert.equal(decode(hash), null);
 });
 test("catalog and single zero", () => {
-  assert.equal(new Set(tools.map((t) => t.slug)).size, 15);
+  assert.equal(new Set(tools.map((t) => t.slug)).size, 16);
   const money = tools.find(t => t.slug === "money-wheel").items.map(Number);
   assert.equal(new Set(money).size, 24);
   assert.equal(money.length, 24);

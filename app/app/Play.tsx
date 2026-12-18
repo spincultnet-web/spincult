@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { Country } from "../Country";
 import { Duel } from "../Duel";
 import { useContext, useState } from "react";
@@ -7,10 +8,12 @@ import { Spinner } from "../Spinner";
 import { Custom } from "../Custom";
 import { entries } from "../model";
 import type { Tool } from "../catalog";
+const Zombie = dynamic(() => import("../Zombie"));
 export default function Play({ tool }: { tool: Tool }) {
   const sound = useContext(Sound);
   const [original] = useState(() => entries(tool.items));
   const [items, setItems] = useState(original);
+  if (tool.slug === "zombie-survival-wheel") return <Zombie sound={sound} />;
   if (tool.slug === "country-wheel") return <Country sound={sound} />;
   if (tool.slug === "rock-paper-scissors")
     return <Duel sound={sound} moves={tool.items} />;
