@@ -24,3 +24,4 @@ Before launch, review information pages, check sound and native sharing on physi
 - Next Life Wheel in Games & Fun. Check all 16 stops and 48 fortunes.
 
 - Desktop rail space reserved. Keep advertising disabled until separately approved.
+- Superpower Wheel in Games & Fun. Keep all 24 stops aligned with their side effects.
