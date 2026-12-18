@@ -25,3 +25,4 @@ Before launch, review information pages, check sound and native sharing on physi
 
 - Desktop rail space reserved. Keep advertising disabled until separately approved.
 - Superpower Wheel in Games & Fun. Keep all 24 stops aligned with their side effects.
+- IQ Wheel in Games & Fun. Check all 16 scores and 48 punchlines.

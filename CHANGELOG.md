@@ -1,5 +1,6 @@
 # Changes
 ## Unreleased
+- Add IQ Wheel with 16 illustrated results and 48 jokes, explicitly marked as a game.
 - Add Superpower Wheel with 24 illustrated powers and three side effects per power.
 - Shift desktop games left for a future right rail and match Dice to Rock Paper Scissors. Keep Roulette, Country, welcome and mobile layouts unchanged.
 - Align Next Life with the standard Spincult heading, wheel size, pointer and Spin button. Keep fortunes below the controls.
