@@ -274,7 +274,7 @@ export const tools: Tool[] = [
     pageTitle: "What Animal Are You in Your Next Life? – Next Life Wheel",
     guideHeading: "How to play Next Life Wheel",
     description: "Spin the Next Life Wheel to meet your future animal self. Discover 16 illustrated animals and 48 funny fortunes.",
-    how: "Tap the wheel or press Spin. The gold pointer picks your animal. Look in the center for your new face and read your fortune below.",
+    how: "Tap the wheel or press Spin. The yellow pointer picks your animal. Look in the center for your new face and read your fortune below.",
     use: "Guess which animal each friend will become, then take turns spinning. Who gets to nap all day and who still works nights?",
     question: "Will the same animal always get the same fortune?",
     answer: "Each animal has three fortunes. The wheel shuffles them separately and remembers which ones you’ve seen when browser storage is available.",

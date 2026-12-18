@@ -375,6 +375,7 @@ test("Zombie wheel centers each time and rotates its endings across reloads", as
 
 test("Next Life Wheel aligns all animals and rotates fortunes across reloads", async ({page})=>{
  await page.goto('/app/next-life-wheel');
+ await expect(page.locator('.nextLife .arrow + .viewport + .primary')).toHaveText('SPIN');
  const seen=Array.from({length:16},()=>new Set<string>());
  for(let round=0;round<3;round++){
   if(round)await page.reload();

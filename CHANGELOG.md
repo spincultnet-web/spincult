@@ -1,5 +1,6 @@
 # Changes
 ## Unreleased
+- Align Next Life with the standard Spincult heading, wheel size, pointer and Spin button. Keep fortunes below the controls.
 - Add Next Life Wheel with 16 illustrated animals and 48 rotating fortunes.
 - Add Zombie Survival Wheel with 24 times and three rotating endings per time.
 - Add Money Wheel to Games & Fun with 24 equally likely fictional amounts and four gold million-dollar slices.

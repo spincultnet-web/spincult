@@ -261,21 +261,6 @@ function mount(root) {
     }
     g.restore();
   }
-  function backdrop() {
-    const c = $("stars");
-    g = c.getContext("2d");
-    c.width = c.clientWidth;
-    c.height = c.clientHeight;
-    let seed = 68;
-    const rand = () =>
-      (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-    for (let i = 0; i < (c.clientWidth * c.clientHeight) / 2100; i++) {
-      let x = rand() * c.clientWidth,
-        y = rand() * c.clientHeight;
-      if (i % 16 === 0) star(x, y, 3 + rand() * 7, "#ffe899aa");
-      else oval(x, y, rand() * 1.7, 1.3, "#ecddff88");
-    }
-  }
   function hub(i) {
     g = $("center").getContext("2d");
     g.setTransform(1, 0, 0, 1, 224, 224);
@@ -351,9 +336,6 @@ function mount(root) {
     });
   }
 
-  const observer = new ResizeObserver(backdrop);
-  observer.observe(root.parentElement);
-  backdrop();
   hub();
   render();
   document.fonts
@@ -401,7 +383,7 @@ function mount(root) {
     o.start(t);
     o.stop(t + length);
   }
-  // Keep a separate shuffled bag for each survival time.
+  // Keep a separate shuffled bag for each animal.
   const bags = new Map();
   function nextJoke(index) {
     const [label, ...jokes] = data[index],
@@ -445,7 +427,7 @@ function mount(root) {
         : 4900;
     let tick = from,
       last = 0;
-    spin.textContent = "SPINNING";
+    spin.textContent = "SPINNING…";
     time.textContent = "Reading the stars…";
     line.textContent = "";
     note(330, 660, 0.6, 0.08);
@@ -486,7 +468,7 @@ function mount(root) {
           { duration: 420 },
         );
       busy = spin.disabled = wheel.disabled = false;
-      spin.textContent = "SPIN AGAIN";
+      spin.textContent = "SPIN";
     }
     raf = requestAnimationFrame(frame);
   }
@@ -511,7 +493,6 @@ function mount(root) {
     setSound,
     dispose() {
       disposed = true;
-      observer.disconnect();
       cancelAnimationFrame(raf);
 
       wheel.onclick = spin.onclick = null;
@@ -532,33 +513,17 @@ export default function Animal({ sound }) {
     game.current.setSound(sound);
   }, [sound]);
   return (
-    <div ref={ref} className="nextLife">
-      <canvas id="stars" aria-hidden="true" />
-      <p>
-        What animal are you <em>in your next life?</em>
-      </p>
-      <button id="wheel" aria-label="Spin the animal wheel">
-        <span className="circle">
-          <canvas id="face" width="1600" height="1600"></canvas>
-        </span>
-        <canvas id="center" width="448" height="448"></canvas>
-        <svg id="tip" viewBox="0 0 60 74">
-          <path
-            d="M3 5H57L30 71Z"
-            fill="#ffb222"
-            stroke="#351831"
-            strokeWidth="4"
-            strokeLinejoin="round"
-          />
-          <path d="M8 8H52L30 22Z" fill="#fff3ba" />
-          <path d="M30 22L52 8L30 64Z" fill="#ffda40" />
-        </svg>
+    <div ref={ref} className="game nextLife">
+      <div className="arrow" aria-hidden="true" />
+      <button id="wheel" className="viewport" aria-label="Spin the animal wheel">
+        <canvas id="face" className="disc" width="1600" height="1600" />
+        <canvas id="center" width="448" height="448" />
       </button>
+      <button id="spin" className="primary">SPIN</button>
       <div id="msg" aria-live="polite" aria-atomic="true">
-        <div id="time">16 possible lives</div>
-        <div id="line">One spin. A whole new set of problems.</div>
+        <div id="time">What animal are you in your next life?</div>
+        <div id="line" />
       </div>
-      <button id="spin">SPIN</button>
     </div>
   );
 }
