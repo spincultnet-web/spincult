@@ -596,27 +596,31 @@ small {
     font-size: 13px;
   }
 }
-/* Space for future placements only when configured and rendered. */
+/* Reserve space only. No ads are loaded. */
 .stage > .below-controls {
   width: min(100%, 728px);
   height: 90px;
   margin-top: 24px;
 }
-.side-placement {
-  display: none;
+@media (min-width: 1200px) {
+  .site .stage.with-rail {
+    --rail-width: 160px;
+    position: relative;
+    padding-inline: 16px calc(56px + var(--rail-width));
+  }
+  .with-rail .twins {
+    width: min(100%, max(460px, calc(200cqh - 860px)), 870px);
+  }
+  .with-rail .twins .unit {
+    min-width: 0;
+  }
+  .with-rail .twins .viewport {
+    width: 100%;
+  }
 }
 @media (min-width: 1440px) {
-  .stage:has(.side-placement) {
-    position: relative;
-    padding-inline: 190px;
-  }
-  .side-placement {
-    display: block;
-    position: absolute;
-    right: 16px;
-    top: 80px;
-    width: 160px;
-    height: 600px;
+  .site .stage.with-rail {
+    --rail-width: 300px;
   }
 }
 .duel .twins {

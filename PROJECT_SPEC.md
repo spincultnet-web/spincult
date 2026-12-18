@@ -15,4 +15,4 @@ Offer optional manual removal for Food and Custom only, initially off. Allow rem
 
 ## Discovery and operations
 Unique tool URLs and metadata, description, how-to, use cases and FAQ below the app. Sitemap, robots, About, Contact, Privacy and Terms. Prepare Vercel Analytics, GA4 and Search Console, gated by configuration and consent. Count usage without user text, shared payloads or names. Verify tracking before launch.
-No active advertising. Future placements beside the wheel on wide screens and below controls everywhere. No overlays, popups, interference, sound, shifts or interstitials. Premium wheels and additional languages are future options. Owner alone authorizes production.
+No active advertising. Reserve a right rail on desktop (160px at 1200px, 300px at 1440px) except on welcome, Roulette and Country. Keep Dice and RPS equally sized on desktop. Future placements below controls remain optional. No overlays, popups, interference, sound, shifts or interstitials. Premium wheels and additional languages are future options. Owner alone authorizes production.

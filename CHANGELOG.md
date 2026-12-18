@@ -1,5 +1,6 @@
 # Changes
 ## Unreleased
+- Shift desktop games left for a future right rail and match Dice to Rock Paper Scissors. Keep Roulette, Country, welcome and mobile layouts unchanged.
 - Align Next Life with the standard Spincult heading, wheel size, pointer and Spin button. Keep fortunes below the controls.
 - Add Next Life Wheel with 16 illustrated animals and 48 rotating fortunes.
 - Add Zombie Survival Wheel with 24 times and three rotating endings per time.

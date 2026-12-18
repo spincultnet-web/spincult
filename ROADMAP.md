@@ -22,3 +22,5 @@ Before launch, review information pages, check sound and native sharing on physi
 - Zombie Survival Wheel in Games & Fun. Checked all 72 endings and mobile layout.
 
 - Next Life Wheel in Games & Fun. Check all 16 stops and 48 fortunes.
+
+- Desktop rail space reserved. Keep advertising disabled until separately approved.

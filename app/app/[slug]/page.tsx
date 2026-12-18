@@ -20,9 +20,10 @@ export async function generateMetadata(props: Props) {
 }
 export default async function Page(props: Props) {
   const tool = await resolve(props);
+  const fullWidth = ["roulette-wheel", "country-wheel"].includes(tool.slug);
   return (
     <>
-      <section className="stage">
+      <section className={fullWidth ? "stage" : "stage with-rail"}>
         <h1>
           <span aria-hidden>{tool.icon}</span> {tool.name}{" "}
           <span aria-hidden>{tool.icon}</span>
