@@ -1,5 +1,6 @@
 # Changes
 ## Unreleased
+- Add Next Life Wheel with 16 illustrated animals and 48 rotating fortunes.
 - Add Zombie Survival Wheel with 24 times and three rotating endings per time.
 - Add Money Wheel to Games & Fun with 24 equally likely fictional amounts and four gold million-dollar slices.
 - Support up to 100 Custom Wheel choices in the editor, saves and v1 links. Number large wheels and include a full choice list.

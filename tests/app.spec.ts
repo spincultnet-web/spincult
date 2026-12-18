@@ -372,3 +372,28 @@ test("Zombie wheel centers each time and rotates its endings across reloads", as
  }
  expect(new Set(seen.flatMap(group=>[...group])).size).toBe(72);
 });
+
+test("Next Life Wheel aligns all animals and rotates fortunes across reloads", async ({page})=>{
+ await page.goto('/app/next-life-wheel');
+ const seen=Array.from({length:16},()=>new Set<string>());
+ for(let round=0;round<3;round++){
+  if(round)await page.reload();
+  await page.waitForFunction(()=>!!document.querySelector<HTMLButtonElement>('#spin')?.onclick);
+  for(let i=0;i<16;i++){
+   await page.evaluate(i=>{
+    Object.defineProperty(crypto,'getRandomValues',{configurable:true,value:()=>[i]});
+    document.querySelector<HTMLButtonElement>('#spin')!.click();
+   },i);
+   await page.waitForFunction(()=>!document.querySelector<HTMLButtonElement>('#spin')!.disabled);
+   const result=await page.evaluate(()=>({
+    angle:parseFloat(document.querySelector<HTMLElement>('#face')!.style.transform.slice(7)),
+    joke:document.querySelector('#line')!.textContent!,
+    label:document.querySelector('#time')!.textContent!
+   }));
+   expect((result.angle+i*22.5)%360).toBe(0);
+   expect(result.label).toContain('cat panda frog rabbit lion koala penguin pig fox owl dog tiger monkey cow bear raccoon'.split(' ')[i]);
+   seen[i].add(result.joke);
+  }
+ }
+ expect(new Set(seen.flatMap(group=>[...group])).size).toBe(48);
+});
